@@ -1,0 +1,23 @@
+# Decisions
+
+## First-person camera
+
+After testing the fixed view, we chose first person so players can lose sight of insects and locate them by ear. Keep the parents mechanic for now and evaluate it again after testing the new controls.
+
+## Concrete implementations first
+
+Working code reveals which patterns are stable. Keep the first solution direct, then consider extracting shared behavior or using OOP when the code demonstrates a useful boundary. This keeps future edits local and makes performance costs easier to inspect.
+
+## Godot 4 and pose-driven animation
+
+Use Godot 4 for its scene editor, animation tools and scriptable workflow. Raylib would leave us maintaining more animation infrastructure. Unity's rigging tools are appealing, but switching engines to accommodate a particular animation would disrupt the rest of the workflow. Adapt the choreography in Godot first.
+
+Start with typed GDScript and Compatibility rendering. Test the shaders through the gameplay camera before committing to a renderer. The primitive prototype uses a directly rotated arm. Test one authored swing in AnimationPlayer when a rig exists. Introduce AnimationTree only when a real overlap, such as running while swinging, needs blending. Avoid adding a rigging plugin before testing the pose from the player's view.
+
+## Dependencies
+
+Godot 4.8 stable standard (6b1d9928d, MIT). No additional libraries or plugins selected. For each addition record the problem, existing alternatives, reason for selection, version, license, costs and verification.
+
+## Offline audio editing
+
+Use existing Python 3.14 and FFmpeg 8.1.2 for offline editing and Godot for playback. This keeps source preparation repeatable without a runtime plugin or subscription. FFmpeg is an external build tool and is not shipped. Its installed build license is recorded by ffmpeg -L. Preserve the original files and provenance in AUDIO-CREDITS.md.

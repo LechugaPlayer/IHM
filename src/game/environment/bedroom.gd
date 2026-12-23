@@ -1,0 +1,481 @@
+extends Node3D
+
+const Room = preload("room.gd")
+const HUD = preload("hud.gd")
+@export var night_seconds := 90.0
+@export var wake_radius := 1.5
+@export var sleep_seconds := 10.0
+@export var starting_count := 6
+@export var base_tolerance := 1
+enum Weapon { HANDS, SWATTER, ELECTRIC }
+const NAMES := ["Bare hands","Swatter","Electric racket"]
+const PRICES := [0,1,2]
+const REACH := [1.18,2.15,2.15]
+const NOISE := [0,13,41]
+var weapon := Weapon.HANDS
+var owned := Weapon.HANDS
+var charging := false
+var shop := preload("../ui/shop.gd").new()
+@export var clap_chance := 0.40
+@export var quiet_chance := 0.65
+@export var loud_chance := 0.95
+var room := Room.new()
+var hud := HUD.new()
+const Insect = preload("../mosquito/mosquito.gd")
+var bugs: Array[Insect] = []
+const WINGS := preload("res://assets/audio/wings.wav")
+var swats := preload("res://src/audio/swats.gd").new()
+var practice := false
+var respawn := 0.0
+var burst := 0.0
+var contact_point := Vector2.ZERO
+var survived := false
+@export var shake_strength := 1.0
+var paused := false
+@export var sensitivity := 0.0025
+var waiting := true
+var night := 1
+var stars := 0
+var upgrade := 0
+var remaining := 0.0
+var slept := 0.0
+var sleeping := false
+var done := false
+var won := false
+var noise := 0.0
+var warning := 0.0
+var fan_on := false
+
+var target: Node3D
+var swing := 0.0
+var previous_sweep := 0.0
+var impact := false
+var hit := false
+var vertical := 0.0
+var crawling := false
+var climbing := false
+var message := ""
+var notice := 0.0
+var caught := 0
+var grounded := false
+const FINAL_CHECK := 5.0
+var muted := false
+
+func _ready() -> void:
+	add_child(room)
+	hud.game = self
+	add_child(hud)
+	shop.game = self
+	add_child(shop)
+	add_child(swats)
+	start_night()
+	waiting = true
+
+func spawn_bug(pos: Vector3, delay: float) -> void:
+	var bug := room.mosquito()
+	bug.position = pos
+	bug.setup(WINGS,delay)
+	bugs.append(bug)
+
+func start_night(single := false) -> void:
+	if practice or single:
+		weapon = Weapon.HANDS
+	swats.stop_all()
+	swats.last_beat = -1
+	practice = single
+	shop.hide()
+	respawn = 0
+	burst = 0
+	hit = false
+	waiting = false
+	for bug in bugs:
+		bug.queue_free()
+	bugs.clear()
+	if practice:
+		spawn_bug(Vector3(-0.68,1.14,1.1),1.4)
+	else:
+		for i in starting_count + mini(night-1, 3):
+			spawn_bug(Vector3(-1.5+2.4*(i%3),1.25,-2.6+2.5*floori(i/3.0)),1.0+i*0.65)
+	room.door_light.visible = false
+	room.kid.position = Vector3(0,0,2.8)
+	room.camera.rotation = Vector3(-0.08,0.38,0)
+	paused = false
+	room.kid.scale = Vector3.ONE
+	room.arm.rotation = Vector3.ZERO
+	remaining = night_seconds
+	noise = 0
+	warning = 0
+	caught = 0
+	grounded = false
+	slept = 0
+	sleeping = false
+	done = false
+	won = false
+	fan_on = false
+	charging = false
+	vertical = 0
+	swing = 0
+	impact = false
+	target = null
+	climbing = false
+	crawling = false
+	notice = 0
+	view()
+
+func buy_or_equip(item: int) -> void:
+	if not done or practice or item < 0 or item >= NAMES.size():
+		return
+	if item > owned:
+		if item != owned+1 or stars < PRICES[item]:
+			return
+		stars -= PRICES[item]
+		owned = item
+	weapon = item
+	shop.queue_redraw()
+
+func tolerance() -> int:
+	return base_tolerance + upgrade + int(fan_on)
+
+func nearby_buzzers() -> int:
+	var count := 0
+	for bug in bugs:
+		if bug.is_buzzing() and bug.position.distance_squared_to(room.camera.position) <= wake_radius * wake_radius:
+			count += 1
+	return count
+
+func say(line: String) -> void:
+	message = line
+	notice = 1.8
+
+func near_bed() -> bool:
+	var p := room.kid.position
+	return absf(p.x+4) < 2.35 and absf(p.z) < 2.95
+
+func make_noise(amount: float) -> void:
+	if practice or warning > 0 or remaining <= FINAL_CHECK:
+		return
+	noise = minf(100,noise+amount)
+	if noise >= 100:
+		warning = 5
+
+func bedtime() -> void:
+	if not near_bed():
+		say("Get closer to the turquoise bed")
+		return
+	sleeping = true
+	charging = false
+	slept = 0
+	room.kid.position = Vector3(-4,1.03,-0.55)
+	position_eyes()
+	room.camera.rotation = Vector3(0.12,-1.18,0)
+	room.arm.rotation = Vector3.ZERO
+	room.kid.rotation.y = 0
+	vertical = 0
+	climbing = false
+	swing = 0
+	impact = false
+	notice = 0
+
+func wake() -> void:
+	sleeping = false
+	slept = 0
+	room.kid.position = Vector3(-4,1,0)
+
+func final_check() -> bool:
+	return not practice and not done and remaining <= FINAL_CHECK
+
+func tick_night(dt: float) -> void:
+	if done:
+		return
+	if practice:
+		if bugs.is_empty():
+			respawn -= dt
+			if respawn <= 0:
+				spawn_bug(Vector3(0,1.8,0),0.8)
+		return
+	dt = minf(dt,remaining)
+	remaining = maxf(0,remaining-dt)
+	noise = maxf(0,noise-dt*9)
+	var caught_this_tick := false
+	if warning > 0:
+		warning = maxf(0,warning-dt)
+		if warning <= 0:
+			noise = 0
+			if sleeping:
+				say("They think you're asleep!")
+			else:
+				caught += 1
+				caught_this_tick = true
+				remaining = maxf(0,remaining-8)
+				say("Caught awake!   -8 seconds")
+	if sleeping:
+		slept += dt
+		var disturbed := nearby_buzzers() > tolerance()
+		if disturbed and slept >= 1.5 and warning <= 0:
+			wake()
+			say("Bzzzz!   Still too loud to sleep")
+		elif slept >= sleep_seconds and not disturbed:
+			won = true
+			stars += 1
+			done = true
+	if remaining <= 0 and not won:
+		grounded = not sleeping
+		if grounded and not caught_this_tick:
+			caught += 1
+		done = true
+	if done:
+		shop.show()
+		shop.queue_redraw()
+		for insect in bugs:
+			insect.voice.stop()
+
+func in_reach(bug: Node3D) -> bool:
+	return is_instance_valid(bug) and room.camera.global_position.distance_to(bug.position) <= REACH[weapon]
+
+func strike(bug: Insect, roll: float) -> void:
+	hit = false
+	if not in_reach(bug):
+		say("Missed!   Move closer")
+		return
+	hit = true
+	burst = 0.16
+	contact_point = room.camera.unproject_position(bug.position)
+	var chance := clap_chance if weapon == Weapon.HANDS else (loud_chance if weapon == Weapon.ELECTRIC else quiet_chance)
+	survived = roll >= chance
+	if not muted:
+		swats.play_hit(weapon)
+	if survived:
+		bug.stun(-room.camera.basis.z)
+		say("Down... but still moving")
+		return
+	bugs.erase(bug)
+	bug.voice.stop()
+	bug.queue_free()
+	target = null
+	respawn = 1.4
+	say("Got it!")
+
+# Sweep the racket from right to left, expanding the arc with depth.
+func sweep_contact(from: float, to: float) -> void:
+	var victim: Insect
+	var best := INF
+	for bug in bugs:
+		var p := room.camera.to_local(bug.position)
+		if p.z >= -0.025 or not in_reach(bug):
+			continue
+		var z := -p.z
+		var x := clampf(p.x,to*z,from*z)
+		var distance := Vector2(p.x-x,p.y+0.14*x).length()
+		if distance < 0.21+0.07*z and distance < best:
+			best = distance
+			victim = bug
+	if victim:
+		strike(victim,randf())
+		impact = false
+	elif to <= -0.36 or weapon == Weapon.HANDS:
+		impact = false
+		for bug in bugs:
+			var p := room.camera.to_local(bug.position)
+			if p.z < 0 and p.length()<REACH[weapon]+0.55 and Vector2(p.x,p.y).length()<1.3:
+				bug.flee(room.camera.position)
+		say("Missed!")
+
+func position_eyes() -> void:
+	room.camera.position = room.kid.position + Vector3.UP*(0.38 if sleeping else (0.62 if crawling else 1.28))
+
+func view() -> void:
+	position_eyes()
+	pose()
+
+func pose() -> void:
+	room.arm.visible = not sleeping and weapon != Weapon.HANDS
+	room.swatter.visible = weapon == Weapon.SWATTER
+	room.racket.visible = weapon == Weapon.ELECTRIC
+	for i in 2:
+		var palm: Node3D = room.palms[i]
+		palm.visible = not sleeping and weapon == Weapon.HANDS
+		if palm.visible:
+			var side := -1.0 if i==0 else 1.0
+			var clap := smoothstep(0.0,0.12,0.46-swing)*smoothstep(0.12,0.295,swing)
+			palm.position = Vector3(side*lerpf(0.189,0.018,clap),lerpf(-0.103,0.0,clap),-0.28-0.045*clap)
+			palm.rotation = Vector3(lerpf(-0.32,-0.14,clap),side*lerpf(0.52,1.57,clap),side*0.19*(1-clap))
+			palm.scale = Vector3(side,1,1)*0.153
+	var kick := burst/0.16
+	room.camera.h_offset = shake_strength*0.018*kick*sin(burst*136)
+	room.camera.v_offset = shake_strength*0.012*kick*cos(burst*103)
+	var sweep := 0.0
+	if swing > 0.38:
+		sweep = -0.22
+	elif swing > 0.30:
+		sweep = lerpf(-0.22,1.48,(0.38-swing)/0.08)
+	elif swing > 0:
+		sweep = 1.48*smoothstep(0.0,0.3,swing)
+	if charging and swing <= 0.30:
+		sweep = 1.0
+	room.arm.position = Vector3(0.53,-0.075,-0.72).lerp(Vector3(0,0,-0.92),sweep)*0.40
+	room.arm.rotation.z = 0.25-sweep*0.4
+
+func pause_play(value: bool) -> void:
+	paused = value
+	charging = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if value else Input.MOUSE_MODE_CAPTURED
+	for bug in bugs:
+		bug.voice.stream_paused = value
+	swats.pause_all(value)
+	hud.queue_redraw()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and not waiting and not done and is_inside_tree():
+		pause_play(true)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if done:
+		shop.handle(event)
+		return
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and not event.pressed:
+		charging = false
+	if not waiting and not done:
+		if event.is_action_pressed("ui_cancel"):
+			pause_play(not paused)
+			return
+		if paused:
+			return
+		if event is InputEventMouseMotion:
+			room.camera.rotation.y -= event.screen_relative.x*sensitivity
+			room.camera.rotation.x = clampf(room.camera.rotation.x-event.screen_relative.y*sensitivity,-1.53,1.53)
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_M:
+			muted = not muted
+			if muted:
+				swats.stop_all()
+		if waiting:
+			if event.keycode in [KEY_ENTER,KEY_P]:
+				start_night(event.keycode == KEY_P)
+				pause_play(false)
+			return
+		if event.keycode == KEY_H:
+			shake_strength = 0.0 if shake_strength > 0 else 1.0
+			say("Shake off" if shake_strength == 0 else "Shake on")
+		if event.keycode == KEY_P and practice:
+			start_night()
+			return
+		if event.keycode == KEY_E and not practice:
+			if sleeping:
+				wake()
+			else:
+				bedtime()
+		elif not sleeping:
+			match event.keycode:
+				KEY_Q:
+					if swing <= 0 and not charging:
+						weapon = (weapon+1) % (NAMES.size() if practice else owned+1)
+						say(NAMES[weapon] if practice or owned>0 else "Buy a swatter after a good night")
+				KEY_F:
+					fan_on = not fan_on
+					if not muted:
+						swats.button.play()
+					make_noise(16)
+				KEY_SPACE:
+					if vertical == 0 and not crawling and not climbing:
+						vertical = 6.5
+				KEY_C:
+					if near_bed() and room.kid.position.y < 0.1:
+						climbing = true
+						vertical = 0
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if not waiting and not done and not sleeping and swing <= 0 and not climbing:
+			pick()
+			charging = weapon == Weapon.ELECTRIC
+			swing = 0.46
+			previous_sweep = 0.55
+			if not muted:
+				swats.swing(weapon == Weapon.HANDS)
+			impact = true
+			hit = false
+			make_noise(NOISE[weapon])
+
+func pick() -> void:
+	target = null
+	var best := INF
+	for bug in bugs:
+		var local := room.camera.to_local(bug.position)
+		if local.z >= -0.025:
+			continue
+		var radial := Vector2(local.x,local.y).length()
+		var radius := 0.14 - local.z*0.065
+		if radial <= radius and radial/radius < best:
+			best = radial/radius
+			target = bug
+
+func move_kid(dt: float) -> void:
+	var p := room.kid.position
+	crawling = Input.is_key_pressed(KEY_SHIFT) and not climbing
+	if climbing:
+		if p.y < 1.0:
+			p.y = minf(1.0,p.y+dt*3)
+		else:
+			p = p.move_toward(Vector3(-4,1,0),dt*4)
+		climbing = p.y < 1.0 or absf(p.x+4)>1.25 or absf(p.z)>1.9
+		room.kid.position = p
+		return
+	var axis := Vector2(float(Input.is_key_pressed(KEY_D))-float(Input.is_key_pressed(KEY_A)),float(Input.is_key_pressed(KEY_S))-float(Input.is_key_pressed(KEY_W))).normalized()
+	var direction := Vector3(axis.x,0,axis.y).rotated(Vector3.UP,room.camera.rotation.y)
+	var next := p+direction*dt*(1.9 if crawling else 4.8)
+	next.x = clampf(next.x,-5.5,5.5)
+	next.z = clampf(next.z,-3.72,4)
+	var bed := absf(next.x+4)<1.55 and absf(next.z)<2.16
+	if bed and p.y < 0.99:
+		if absf(p.x+4)>=1.55:
+			next.x = p.x
+		else:
+			next.z = p.z
+		bed = false
+	var floor_y := 1.0 if bed else 0.0
+	vertical -= 16*dt
+	next.y = maxf(floor_y,minf(2.18,p.y+vertical*dt))
+	if next.y <= floor_y:
+		if vertical < -3:
+			make_noise(23)
+		vertical = 0
+		if not crawling and axis != Vector2.ZERO:
+			make_noise(12*dt)
+	room.kid.position = next
+
+func _physics_process(dt: float) -> void:
+	if paused:
+		return
+	if done or waiting:
+		hud.queue_redraw()
+		return
+	notice -= dt
+	if not sleeping:
+		move_kid(dt)
+	room.door_light.visible = warning > 0 or final_check()
+	swats.approach(remaining if final_check() else warning,muted)
+	if fan_on:
+		room.fan.rotate_z(dt*9)
+	position_eyes()
+	burst = maxf(0,burst-dt)
+	for bug in bugs:
+		bug.fly(dt,room.camera,muted)
+		if fan_on:
+			bug.voice.volume_db -= 6
+	pick()
+	if not sleeping and burst <= 0.12:
+		swing = maxf(0,swing-dt)
+		if weapon == Weapon.HANDS and impact and swing <= 0.34:
+			sweep_contact(0.0,0.0)
+		elif charging and swing <= 0.30:
+			make_noise(18*dt)
+			if is_instance_valid(target) and in_reach(target) and target.is_buzzing():
+				strike(target,randf())
+				make_noise(25)
+		elif weapon != Weapon.HANDS and impact and swing <= 0.38:
+			var edge := maxf(-0.36,0.55-(0.38-swing)*11.375)
+			sweep_contact(previous_sweep,edge)
+			previous_sweep = edge
+	tick_night(dt)
+	pose()
+	if done:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	hud.queue_redraw()
