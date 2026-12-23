@@ -1,0 +1,4 @@
+/build/
+
+/.godot/
+*.blend[0-9]*
