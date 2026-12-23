@@ -48,4 +48,4 @@ Pass when the insect stays readable over light and dark surfaces and the reason 
 
 ## Branch batch 1
 
-No work branches opened yet. First priorities are the three reproduced cases in [the prototype review](code-review.md).
+No work branches opened yet. The [prototype review](code-review.md) records five reproduced bugs. Cover the parent countdown and interrupted sleep together, then test the racket sweep, held targeting and stunned insects.
