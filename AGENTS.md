@@ -12,7 +12,7 @@
 - Start gameplay work at docs/game-design.md. Read only the linked topics needed for the task. Current rules live in docs/design/core-loop.md.
 - Keep the browser game small. Prefer a readable, funny interaction in the existing bedroom. Check download and runtime costs before adding assets or dependencies.
 - Implemented describes the build. Approved describes release intent. Proposed and Experimental are optional. Do not implement them or design infrastructure for them unless requested.
-- Keep one authoritative description per rule. Flag discrepancies with the running build, update links when moving material and record superseded decisions with their rationale.
+- Follow [Source of truth and conflicts](docs/game-design.md#source-of-truth-and-conflicts) whenever reading or changing project rules. Resolve discrepancies before relying on a disputed value.
 
 ## Performance and dependencies
 

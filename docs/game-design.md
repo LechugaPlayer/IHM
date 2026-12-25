@@ -2,6 +2,30 @@
 
 A barefoot kid wants ten quiet seconds. A mosquito keeps coming back. The joke is how seriously the kid takes it.
 
+## Source of truth and conflicts
+
+**This document owns approved game scope, feature status and the authority rules below.** Each topic has one owner. When documents disagree, use the owner for that topic, regardless of which file was edited last.
+
+| Question | Authoritative source |
+|---|---|
+| What belongs in the browser game? Is an idea approved? | [Release scope](#what-the-browser-game-needs) and [feature status](#what-could-change) here. An unlisted idea has no approval by default. |
+| What are the current gameplay rules, controls and balance values? | [Core loop](design/core-loop.md). The overview below is a summary. |
+| What should the game look like? | [Art direction](art-direction.md) |
+| Where does code belong? | [Architecture](architecture.md) |
+| How do we build, launch and test? | [README](../README.md) |
+| Which development and verification rules apply? | [AGENTS.md](../AGENTS.md) |
+| Which tasks are done and which branch batch is active? | [Roadmap](roadmap.md). A checkbox cannot approve a feature. |
+| Why was a choice made or replaced? | [Decisions](decisions.md). Historical rationale cannot override the current owner. |
+
+### Resolving a conflict
+
+1. Apply an explicit new project decision from the user to the relevant owner first. A brainstorm, example or playtest result alone cannot change an approved rule. Proposed and experimental documents never override approved scope or current rules.
+2. For current behavior, reproduce the issue on the build in question and check the code and tests. Report what actually happens. If it violates an approved rule, treat it as a bug and preserve the rule. If the documentation is stale after an intentional change, correct the owner. A planned change stays separate until implemented and verified.
+3. If the owner is silent or contradicts itself, preserve existing behavior and ask for a decision before changing the disputed rule. Continue unrelated work. Never settle conflicts by file date, repetition or whichever text an agent read last.
+4. Correct stale references in the same change. Link to the owner instead of copying values, statuses or dates. Use Git history for revision dates and versions of the documents. Keep required tool versions in the build instructions.
+
+For example, if an experiment guarantees a lethal resting hit while the core loop specifies a chance, keep the documented chance until the change is approved and implemented.
+
 ## What you can play today
 
 **Implemented.** The Godot prototype has one first-person bedroom, a 90-second night and a one-mosquito practice mode. Follow the buzz, choose between a quiet clap and a louder weapon, use the fan and get back into bed before the parents check. Sleep earns a star. Pretending can keep you out of trouble. The morning notebook carries purchases through the session.
