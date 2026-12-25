@@ -50,6 +50,8 @@ Pass when the insect stays readable over light and dark surfaces and the reason 
 
 - [ ] Test [kill satisfaction](game-design.md#the-satisfaction-of-a-kill). Check miss, stun and kill recognition without text, compare contact timing and verify that players recognize a chance to sleep.
 
+- [ ] Compare [the absurd bedroom](game-design.md#the-absurd-bedroom) with an ordinary hunt. Test Ghost visibility, powder, slipper retrieval and swatter buildup without changing progression.
+
 ## Branch batch 1
 
 No work branches opened yet. The [prototype review](code-review.md) records five reproduced bugs. Cover the parent countdown and interrupted sleep together, then test the racket sweep, held targeting and stunned insects.
