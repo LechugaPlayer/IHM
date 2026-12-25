@@ -46,6 +46,8 @@ Pass when the insect stays readable over light and dark surfaces and the reason 
 - [ ] Playtest whether grounding needs a separate consequence. Audition close mosquito flight and approaching slippers.
 - [x] Import and credit free wing, weapon, hallway and switch effects. Add Listen.cmd for review.
 
+- [ ] Playtest [mosquito behavior and fair frustration](game-design.md#mosquito-behavior-and-fair-frustration). Compare stalking with rushing, check that players can explain misses and test whether driving insects away can earn ten quiet seconds.
+
 ## Branch batch 1
 
 No work branches opened yet. The [prototype review](code-review.md) records five reproduced bugs. Cover the parent countdown and interrupted sleep together, then test the racket sweep, held targeting and stunned insects.
