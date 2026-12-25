@@ -48,6 +48,8 @@ Pass when the insect stays readable over light and dark surfaces and the reason 
 
 - [ ] Playtest [mosquito behavior and fair frustration](game-design.md#mosquito-behavior-and-fair-frustration). Compare stalking with rushing, check that players can explain misses and test whether driving insects away can earn ten quiet seconds.
 
+- [ ] Test [kill satisfaction](game-design.md#the-satisfaction-of-a-kill). Check miss, stun and kill recognition without text, compare contact timing and verify that players recognize a chance to sleep.
+
 ## Branch batch 1
 
 No work branches opened yet. The [prototype review](code-review.md) records five reproduced bugs. Cover the parent countdown and interrupted sleep together, then test the racket sweep, held targeting and stunned insects.
