@@ -5,7 +5,7 @@ A barefoot kid, an oversized racket and one mosquito on a hot summer night. Hunt
 ## Start here
 
 - [Agent instructions](AGENTS.md) cover implementation and verification.
-- [Game design](docs/game-design.md) defines the first playable interaction.
+- [Game design](docs/game-design.md) separates the current prototype, desktop browser target and optional ideas.
 - [Art direction](docs/art-direction.md) defines the visual rules.
 - [Architecture](docs/architecture.md) maps features to folders.
 - [Decisions](docs/decisions.md) records why important choices were made.
@@ -25,7 +25,7 @@ $g = (Get-ChildItem build/godot/*console.exe).FullName
 .\Play.cmd
 ```
 
-The capture requires a graphics display and writes build/room.png. Controls and balance are in docs/game-design.md.
+The capture requires a graphics display and writes build/room.png. See [controls and balance](docs/design/core-loop.md).
 
 ## Model review
 

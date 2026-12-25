@@ -7,6 +7,13 @@
 - Read the working code before extracting an abstraction. Identify the repeated pattern or concrete ownership problem and explain how the change helps. Classes and OOP are welcome when they make that responsibility clearer. Avoid speculative base classes, generic frameworks and interfaces with no current need.
 - Keep unrelated refactors out of feature changes. Empty directories are available locations, not required layers.
 
+## Design context
+
+- Start gameplay work at docs/game-design.md. Read only the linked topics needed for the task. Current rules live in docs/design/core-loop.md.
+- Keep the browser game small. Prefer a readable, funny interaction in the existing bedroom. Check download and runtime costs before adding assets or dependencies.
+- Implemented describes the build. Approved describes release intent. Proposed and Experimental are optional. Do not implement them or design infrastructure for them unless requested.
+- Keep one authoritative description per rule. Flag discrepancies with the running build, update links when moving material and record superseded decisions with their rationale.
+
 ## Performance and dependencies
 
 - Choose data structures and algorithms appropriate to the workload. Avoid needless per-frame allocation, copies, repeated lookups and loading resources in the update loop.

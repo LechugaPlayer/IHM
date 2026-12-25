@@ -1,5 +1,16 @@
 # Roadmap
 
+## Browser release
+
+Use the [approved scope](game-design.md) as the finish line. The numbered sections below record prototype work and review notes. Open items there are not all release blockers.
+
+- [ ] Load a fresh web export on the intended itch.io page. Record browser, download size and time to first input. Check audio after a user gesture.
+- [ ] Play with mouse capture, release and recapture it after pause or focus loss, and check controls and HUD when resized.
+- [ ] Complete a normal night, reach the notebook and start another night without reloading. Check practice and a failed night too.
+- [ ] Have a new player find a mosquito, explain a hit or miss and get back to bed without coaching. Ask whether they want another round. Fix the biggest obstacle before adding content.
+
+## Prototype history
+
 ## 1. Runnable room
 
 - [x] Choose Godot 4 and typed GDScript and record the animation approach.
@@ -13,7 +24,7 @@ Pass when a clean build launches the room and the child is visible across the in
 
 - [x] Implement movement, independent aim and a swing against one target.
 - [ ] Compare a hit and a miss from the gameplay camera using one swing. Check that contact reads at normal speed before adding more aim poses.
-- [x] Verify the hit and miss cases in game-design.md.
+- [x] Verify the hit and miss cases in [the current rules](design/core-loop.md).
 - [ ] Capture a baseline for frame time and allocations with a repeatable workload.
 
 Pass when the player can predict reach and land a hit by moving closer.
@@ -45,12 +56,6 @@ Pass when the insect stays readable over light and dark surfaces and the reason 
 - [x] Replace exhaustion with a final parent check. Test pretending, grounding and sleep at the deadline.
 - [ ] Playtest whether grounding needs a separate consequence. Audition close mosquito flight and approaching slippers.
 - [x] Import and credit free wing, weapon, hallway and switch effects. Add Listen.cmd for review.
-
-- [ ] Playtest [mosquito behavior and fair frustration](game-design.md#mosquito-behavior-and-fair-frustration). Compare stalking with rushing, check that players can explain misses and test whether driving insects away can earn ten quiet seconds.
-
-- [ ] Test [kill satisfaction](game-design.md#the-satisfaction-of-a-kill). Check miss, stun and kill recognition without text, compare contact timing and verify that players recognize a chance to sleep.
-
-- [ ] Compare [the absurd bedroom](game-design.md#the-absurd-bedroom) with an ordinary hunt. Test Ghost visibility, powder, slipper retrieval and swatter buildup without changing progression.
 
 ## Branch batch 1
 
