@@ -29,3 +29,9 @@ The [campaign constraints](game-design.md#summer-campaign-direction) keep failur
 ## Browser scope
 
 Aim for a short, funny itch.io session that runs in a desktop browser. Keep the [release scope](game-design.md) small so players can start quickly and the team can test the whole loop. Windows launchers support local development. A successful native run does not verify web delivery. Keep speculative variants out of release planning until an explicit decision changes scope.
+
+## Summer identity and recovery
+
+A country stays unnamed so players can recognize their own summer through the room and the sound of cicadas. Five stable traits let an ordinary mosquito become a recognizable rival without a new species. Defer misleading audio, near-silent attacks and coordinated groups until ordinary swarms are readable.
+
+The calendar guarantees completion even for an all-grounded run. Powerful permanent purchases and mastery reward continued attempts during a losing streak. Measure recovery across nights before balancing away an easy win. Kill odds remain tunable. Judge a mass kill by the sudden relief as well as the impact.

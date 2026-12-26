@@ -1,6 +1,6 @@
 # I Hate Mosquitoes
 
-A barefoot kid, an oversized racket and one mosquito on a hot summer night. Hunt in first person. Move with WASD, look with the mouse, click to swing and press Esc to pause or resume.
+A barefoot kid, a pair of bare hands and a room full of mosquitoes on a hot summer night. Hunt in first person. Move with WASD, look with the mouse, click to swing and press Esc to pause or resume.
 
 ## Start here
 

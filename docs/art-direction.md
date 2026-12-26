@@ -27,7 +27,7 @@ Use a child's eye height (1.28 m standing) and start with 76 degrees vertical FO
 
 ## Build the room
 
-Working setting — a Paraguayan summer in the early 2000s. Use ceramic tiles, window bars, a plastic chair, wooden furniture and an oscillating fan. A CRT, wired controller and scattered discs suggest the period. Pick a few personal details such as a family drawing, a cardboard sword or a schoolbag abandoned for vacation.
+Working setting — an early-2000s summer without a named country. Show the heat through an open window, a glass of water and sheets kicked aside. Pair the view outside with the [summer soundscape](design/audio.md). Use ceramic tiles, window bars, a plastic chair, wooden furniture and an oscillating fan. A CRT, wired controller and scattered discs suggest the period. Pick a few personal details such as a family drawing, a cardboard sword or a schoolbag abandoned for vacation.
 
 Use broad shapes, soft corners, gentle curves and selective asymmetry. Exaggerate one defining feature per prop. Give the wardrobe big handles, the CRT a convex screen, the fan a thin neck under a wide cage and the blanket a few deep folds. Keep contact surfaces visually clear wherever the child can climb.
 
@@ -91,10 +91,12 @@ Use clear key poses, anticipation, arcs, squash and stretch, follow-through and 
 | Swing phase | Starting duration | Pose |
 |---|---|---|
 | Anticipation | 80 ms | Pull racket back |
-| Swing | 50 ms | Sweep through a painted arc |
+| Swing | 50 ms visual trial | Sweep through a painted arc |
 | Hit stop | 35 ms | Hold contact on successful hits only |
 | Follow-through | 120 ms | Carry rotation through the torso |
 | Recovery | 150 ms | Regain balance |
+
+These are visual trials. The [active collision window](design/core-loop.md) governs gameplay. Compare contact at both ends of the window before adopting a shorter visible sweep.
 
 Use tapered streaks for swings and speed, a starburst for impact, angular yellow sparks for electricity, curling puffs for dust, blue droplets for sweat and sparse translucent curves for airflow. Keep effects short enough to see the next target. Let curtains and the fan move quietly in the background.
 
@@ -105,4 +107,3 @@ Use tapered streaks for swings and speed, a starburst for impact, angular yellow
 - Move the child and a mosquito past it. Check for occlusion, false targets and confusing depth.
 - Watch one hit and one miss at normal speed. Can you tell why each happened?
 - Remove detail that disappears at gameplay size or competes with the hunt.
-

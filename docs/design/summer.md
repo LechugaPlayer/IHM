@@ -4,7 +4,7 @@ Read [campaign direction](../game-design.md#summer-campaign-direction) for decis
 
 ## A summer worth finishing
 
-Use a hand-drawn calendar. Preview the weather, prepare equipment, survive the night and write the result in the notebook. Start by testing a short sequence before choosing the number of nights. Change population, species mix or one condition at a time. Thunder can mask a swing, rain can obscure buzzing, moonlight can reveal a perch and a heatwave can make ventilation valuable. Telegraph changes through the room. TV scenes, snoring or a bathroom trip can briefly change the risk of making noise.
+Use a hand-drawn calendar. Preview the weather, prepare equipment, survive the night and write the result in the notebook. Test a short sequence first, then a 30-night run. Change population, species mix or one condition at a time. Thunder can mask a swing, rain can obscure buzzing, moonlight can reveal a perch and a heatwave can make ventilation valuable. Telegraph changes through the room. TV scenes, snoring or a bathroom trip can briefly change the risk of making noise.
 
 Make sleep the largest reliable source of pocket money. Pay small bounties once per distinct kill and cap visitor income. Preserve earnings and purchases already banked. Try a rare one-night excess such as industrial batteries or an outrageous fan setting alongside [equipment mastery](../concepts/absurd-bedroom.md#mastery-experiments). Every night should be beatable with basic equipment.
 
@@ -16,24 +16,37 @@ Try closed, cracked and wide open. A larger opening allows more traffic in eithe
 
 Try herding a visitor out with the fan, dryer or pillow, releasing a netful outside or guarding the sill with a swatter. A mosquito can bounce off closed glass, turn right back around after eviction or get caught in the frame. Give the child a quiet way to close the window.
 
-## A parent's visit
+## Outcomes and recovery
 
-Suspicion measures this moment. Trust carries between nights. Test thresholds from 80 at very low trust to 120 at excellent trust, with 100 as neutral. Higher means more room for mistakes. Let TV noise mask activity and sleeping parents react more strongly to sound and light. Restore trust after quiet nights and cap losses per night.
+| End of night | Meaning |
+|---|---|
+| Rested | Completed the sleep streak. Pay the main reward. |
+| Sleepless | Passed the final check without completing sleep. No sleep payout. |
+| Grounded | Failed the final check. Apply the [campaign consequences](../game-design.md#summer-campaign-direction) once. |
 
-- At low or very low trust, try a 15% or 30% chance per night of one unsolicited visit. Give 8–12 seconds of footsteps, dialogue and a visible warning. Skip it near the start, deadline or another inspection. Preserve the scheduled final check.
-- When the parent sees convincing sleep, including pretending, clear suspicion at the end of the unsolicited visit. Leave trust alone until the morning result. Test a brief cooldown. Extending the reset to ordinary inspections is an open question.
-- On every door opening, interrupt harassment and send mobile insects visibly upward. Resting insects take off. Dead, contained or incapacitated insects stay put. Quiet the room while the door is open, then stagger the return by boldness. Keep ordinary sleep checks running. See whether inviting an inspection becomes a clever escape or the dominant strategy.
-- Play the joke straight. Fatso struggles upward, Drunk bumps the ceiling, Mimic cuts its false buzz and Conductor signals retreat. A mosquito behind the door rides it briefly before darting up. Try a curtain shake, a stare under the pillow, a survivor hovering over a corpse, a fan-driven lap or an insect freezing under a parent's gaze. Never explain whether they conspire.
+An earlier catch is an event. It becomes the final result only if it ends the night. Every outcome advances the calendar. No win count, balance, trust level or purchase gates the ending. See [parent visits](parents.md).
+
+Try a cheap permanent improvement and a mastery earned through use of starting equipment. Credit useful actions on losses, even with no cash. Time the first breakthrough after several groundings. A player who does nothing can finish poor and exhausted. A player who keeps trying should see a way back. Compare both with a successful run before changing the fan or tolerance.
 
 ## What the notebook counts
 
 | Record | Counting rule |
 |---|---|
-| Sleep | For an eight-hour fictional night, multiply eight hours by the fraction of time remaining when the winning sleep streak began. Include confirmation time. Pretending alone earns zero. |
+| Sleep | For an eight-hour fictional night, multiply eight hours by the fraction of time remaining when the winning sleep streak began. Include confirmation time. For example, starting the winning streak with 45 of 90 seconds left earns four hours, even though confirmation comes later. Pretending alone earns zero. |
 | Interrupted attempts and awakenings | Count a reset only when positive quiet progress is lost. Count one awakening when mosquitoes force the child out of bed. A reset during grace or pretending need not cause an awakening. |
 | Parents | Record inspections, successful deceptions, catches and grounded nights separately. Count grounding once per night. |
 | Arsenal | Favorite means most active time equipped, excluding pause, menus and sleep. Deadliest means most confirmed kills. Track uses, misses, assists, captures and suspicion separately. |
 | Summer totals | Include hours slept and lost, real playtime, sleepless streaks, money earned and spent, kills by type, visitors and expulsions. Keep practice separate. |
 | Most Wanted | Keep an insect's awakenings, near-ear time, escapes, hits survived, returns and fate. Credit the insect whose arrival crosses tolerance when identifiable. Leave ambiguous group events unattributed. |
 
-Show one memorable story each morning, such as “#07 woke me six times. Eleven swings. Still at large.” Add revenge kills, closest failed sleep, lost slippers and accidental kills only where events are cheap to track. Close summer with a single report even after zero wins. Optional variants include a rested first day, confiscation as a credits gag or the exhausted child finally sleeping at a school desk while a mosquito lands on their forehead.
+## Most Wanted
+
+Show one story in the child's handwriting. Pick a repeat offender by attributed awakenings, breaking ties by survived hits. A group kill can end several stories. Record each fate once. Show an ordinary morning summary when nothing stands out.
+
+> **#07** woke me four times. Survived two claps. Flew out the window.  
+> Came back for absolutely no reason.  
+> **Cause of death — left slipper.**
+
+Use the same identity on re-entry. Count a survived contact only if that insect was hit. Keep IDs in the notebook and let players recognize a rival by its habits in the room. Test whether they recall the encounter before seeing the page. Carryover between nights remains undecided.
+
+Close summer with a single report even after zero wins. Optional variants include a rested first day, confiscation as a credits gag or the exhausted child finally sleeping at a school desk while a mosquito lands on their forehead.

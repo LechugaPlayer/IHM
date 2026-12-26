@@ -1,17 +1,15 @@
 # The absurd bedroom
 
-**Experimental** — See [current rules](../design/core-loop.md). Compare the absurd bedroom with an ordinary hunt. Test Ghost visibility, powder, slipper retrieval and swatter buildup without changing progression.
+**Experimental.** The child takes every ridiculous situation seriously and still wants ten quiet seconds. Mosquitoes create problems, household objects give the player several ways to solve them, and the bedroom remembers what happened. All equipment, interactions and ratings below are candidates for testing. See [campaign recovery](../design/summer.md#outcomes-and-recovery) for progression goals.
 
-Exploratory design proposal. The child takes every ridiculous situation seriously and still wants ten quiet seconds. Mosquitoes create problems, household objects give the player several ways to solve them, and the bedroom remembers what happened. All equipment, interactions and ratings below are candidates for testing. Progression is outside this proposal.
-
-### Rules for the room
+## Rules for the room
 
 - **Mosquitoes.** Keep the drive to approach the child, a recognizable cue and an observable weakness. Every type must offer a bare-handed opportunity, at least three viable responses and an environmental interaction. Preserve ordinary mosquitoes as a threat. Vary behavior before adding health. Never read input, sleep progress or hidden timers.
 - **Equipment.** Give each item two uses, a distinctive physical feel, a disadvantage and a visible trace. Test it against at least two mosquito types. Missing should cost position, attention, quiet or supplies. Prefer recognizable household objects. Allow interference between tools and preserve reasons to use simpler ones.
 - **Environment.** Wind moves light objects. Water weighs down insects and washes off powder. Light reveals shadows and changes behavior. Noise can alert parents and scatter nearby insects. Leave displaced objects where they land when practical. Apply the same rule to bystanders.
 - **Trust.** Keep definitive kills final, parent warnings reliable and visual counterplay available with sound muted. The player can always win by sleeping. Avoid rewarding unnecessary extermination.
 
-### Mosquito field guide
+## Mosquito field guide
 
 Behavioral, physical and abnormal are design categories only. First ask whether a personality setting could already produce the desired encounter.
 
@@ -19,16 +17,13 @@ Behavioral, physical and abnormal are design categories only. First ask whether 
 |---|---|---|---|
 | Common | Tracks still children, passes an ear and rests on walls. Rubs its legs before takeoff. | Approach slowly for a clap, swat a resting target or use the fan to drive it away. | Sometimes lands on the swatter beside its fallen companions. Vary caution and persistence. |
 | Ghost | Fades while still, distorts patterned backgrounds in flight and briefly appears when startled. | Follow its shadow with a flashlight, coat it in powder or droplets, or use airflow to expose its route and clap on approach. | Powder reveals absurdly long legs. A dead Ghost briefly appears and fades, leaving its coating behind. Keep a visible tell even without equipment or sound. |
-| Ninja | Skims furniture almost silently, crawls behind frames and tickles the child at close range. Show the child's reaction when it disturbs sleep. | Slow takeoff gives hands or swatter a chance. Light freezes it briefly. Wind breaks its approach and a pillow covers a corner. | Sidesteps along walls and squeaks when startled. Keep its silhouette readable and respect normal sleep tolerance. |
 | Fatso | Deep drone, swollen abdomen, wide turns and gradual loss of altitude. Resists the wall fan. | Intercept with hands, lead a slipper throw, ground it with mist or bring suction close. | Belly jiggles, mesh bends and a large stain slides down the wall. Keep ordinary lethality. |
 | Drunk | Spirals, overcorrects and bumps into furniture. Pitch follows the flight. | Clap during collision recovery, cover its path with a pillow or push it off course with wind or mist. | Bounces off the child's forehead and sometimes flies into a swing. Keep trajectories continuous. |
 | Drama Queen | A near miss can trigger a theatrical fall before contact. It folds its legs and checks whether danger has passed. | Watch for a twitch in the flashlight beam, spray it, vacuum it or finish with hands or slipper while it unfolds. | One eye peeks open. Never fake a confirmed kill or reuse its effects. |
-| Mimic | Hovers to project a repeating buzz from a nearby surface. Its abdomen inflates while projecting. | Follow real movement with light or flour, interrupt hovering with wind or clap while it concentrates. | Sometimes gets the pitch wrong. Never imitate footsteps, doors or critical warnings. Drop this idea if players stop trusting audio. |
 | Photophobic | Runs along the edge of a beam and shelters in shadows, including the child's own. | Herd it with a flashlight, narrow its options with room lighting, then intercept with hands, swatter or pillow. | Shields its eyes and may hide under a Fatso. Light alone cannot kill it. |
 | Magnet | Antennae turn toward powered appliances. It circles active equipment in short bursts. | Lead it with the clip-on beam, intercept near the fan with hands or position the electric grid across its orbit. | Tiny static sparks and a cartoon skeletal flash on a zap. Attraction never guarantees contact. |
-| Conductor | Hovers behind a group, waving its legs and coordinating nearby approaches with rhythmic buzzing. | Scatter the group with wind, suction or a pillow. Interrupt the stationary leader with hands or a thrown slipper. | Keeps conducting when alone. Cannot spawn insects or exceed simultaneous harassment limits. |
 
-### Household arsenal
+## Household arsenal
 
 Weapons occupy the active slot. The Decoy is placed and operates independently. A clip-on flashlight follows the view and toggles independently. Flour is a limited secondary handful. Neither replaces the active weapon. The fan, curtains, window and room lights belong to the bedroom.
 
@@ -47,9 +42,9 @@ Execution, detection, control, preparation and capture can overlap. Keep every o
 | Handheld vacuum | Pull insects close, capture them or clean up debris. Requires sustained aim, both hands and substantial noise. Captives stop disturbing sleep. Opening the container can release survivors. | Transparent chamber full of angry prisoners. Fatso briefly plugs the nozzle. Drama Queen keeps playing dead inside. |
 | Hair dryer | Steer flight, dislodge wall sitters, clear dust or dry wet targets. Loud and liable to undo a successful grounding. | Pajamas flutter, loose papers lift and Fatso rolls along the floor. Check whether portability adds enough over the fan. |
 
-### Mastery experiments
+## Mastery experiments
 
-Buy most base tools with pocket money. Reward meaningful use with an optional modification and keep the original selectable. Count kills for direct weapons, captures for the net and sustained diversions for the Decoy. Count a diversion once per insect per night. Set thresholds only after measuring ordinary campaign use. Avoid grinding. The counter matrix below covers the original tools, including support items. Net and Decoy ratings await playtests.
+An unlock can deliberately trivialize a tough swarm. Count progress even on grounded nights. Buy most base tools with pocket money. Reward meaningful use with an optional modification and keep the original selectable. Count kills for direct weapons, captures for the net and sustained diversions for the Decoy. Count a diversion once per insect per night. Set thresholds only after measuring ordinary campaign use. Avoid grinding. The counter matrix below covers the original tools, including support items. Net and Decoy ratings await playtests.
 
 | Base | Optional modification | What changes |
 |---|---|---|
@@ -74,38 +69,35 @@ Buy most base tools with pocket money. Reward meaningful use with an optional mo
 
 Other sketches to keep in reserve include a sock-misfiring Slipper Minigun, a noisy Interceptor helicopter and a folding Great Wall of rackets. A slowing beam could modify the flashlight as a gadget. See [playing from bed](../game-design.md#playing-from-bed) for blanket scope.
 
-### The swatter remembers
+## The swatter remembers
 
 Keep buildup cosmetic throughout the night. No durability loss, damage penalty or required cleaning. Keep the target and crosshair readable even when the mesh is filthy.
 
 | Remains on mesh | Appearance |
 |---|---|
 | 0 | Pristine mesh |
-| 1-3 | Distinct bodies at contact locations |
-| 4-7 | Loose legs, wings and small stains |
-| 8-12 | Crowded mesh with recognizable silhouettes |
+| 1–3 | Distinct bodies at contact locations |
+| 4–7 | Loose legs, wings and small stains |
+| 8–12 | Crowded mesh with recognizable silhouettes |
 | 13+ | Overlapping remains, occasional pieces shaken loose |
 
-Fatso spans several openings. Ghost leaves translucent residue. Ninja leaves dark fragments. Magnet may give off a harmless spark. Coated insects leave white patches. A hard swing can dislodge an old corpse. A deliberate shake or airflow drops debris onto the floor. Never make debris targetable or count it toward sleep disturbance. Test high counts in practice.
+Fatso spans several openings. Ghost leaves translucent residue. Magnet may give off a harmless spark. Coated insects leave white patches. A hard swing can dislodge an old corpse. A deliberate shake or airflow drops debris onto the floor. Never make debris targetable or count it toward sleep disturbance. Test high counts in practice.
 
-### Counter matrix
+## Counter matrix
 
-S = strong counter, U = useful, C = situational, - = little benefit. These are hypotheses about solving the encounter, including detection and control. A strong rating does not imply a guaranteed kill.
+S = strong counter, U = useful, C = situational, – = little benefit. These are hypotheses about solving the encounter, including detection and control. A strong rating does not imply a guaranteed kill.
 
 | Mosquito | Hands | Swatter | Electric | Slipper | Pillow | Light | Flour | Water | Vacuum | Dryer |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Common | S | S | S | U | U | C | U | U | S | U |
 | Ghost | C | U | U | C | U | S | S | S | U | U |
-| Ninja | U | S | S | C | S | S | U | U | U | S |
-| Fatso | S | S | S | S | U | - | C | S | U | C |
+| Fatso | S | S | S | S | U | – | C | S | U | C |
 | Drunk | U | U | S | C | S | C | U | S | S | S |
 | Drama Queen | S | S | U | S | S | U | C | S | S | C |
-| Mimic | U | U | U | C | U | S | S | U | U | S |
 | Photophobic | U | S | U | U | S | S | C | U | U | C |
 | Magnet | S | U | S | U | C | S | C | U | U | U |
-| Conductor | U | U | S | S | S | C | U | U | S | S |
 
-### Interactions to try
+## Interactions to try
 
 | Combination | Result |
 |---|---|
@@ -116,19 +108,27 @@ S = strong counter, U = useful, C = situational, - = little benefit. These are h
 | Fan with dryer or vacuum | Competing air currents redirect insects and change which ones enter suction range. |
 | Dryer with swatter | Blow old remains off the mesh and across the bedroom. |
 
-Prefer interactions that follow the room's rules. A Conductor may gather quiet Ninjas, lose a Drunk from formation or try to recall a motionless Drama Queen. Two Conductors may pull a group in different directions. A Fatso can cast cover for a Ghost, while a collision with a Drunk exposes it. Two Fatsos struggle to pass in a narrow gap. A single flashlight separates a Magnet from a Photophobic. Test Mimic plus Ninja carefully for lost warning cues.
+Prefer interactions that follow the room's rules. A Fatso can cast cover for a Ghost, while a collision with a Drunk exposes it. Two Fatsos struggle to pass in a narrow gap. A single flashlight separates a Magnet from a Photophobic.
 
-### A bedroom that tells the story
+## A bedroom that tells the story
 
 By the end of a hunt, footprints cross the flour, one slipper is under the desk, the pillow is missing, wet streaks run down the mirror and the vacuum is full of prisoners. Let a player reconstruct what happened. Treat the mess as visual history without an automatic parental penalty.
 
 Optional comic beats include a corpse stuck to a bare foot, a mosquito looming out of focus on the child's nose, a cautious pillow shake before sleep, a prisoner count through the vacuum window or an idle mosquito wandering onto an active grid. During an inspection a slipper might finally fall from the wardrobe. A parent might effortlessly slap the insect the child spent half the night chasing. Keep the child utterly serious. A cosmetic pause-menu visitor must leave the simulation paused.
 
-### What would justify keeping the absurdity?
+## What would justify keeping the absurdity?
 
 Compare an ordinary hunt with a Ghost encounter in the same bedroom. Try bare hands with sound muted, then add powder. Ask how the player located the insect and whether they discovered a second solution. Test the slipper separately for the comedy and cost of a missed throw. Compare clean and crowded swatters for satisfaction and false targets.
 
-Keep Fatso, Drama Queen, Drunk and Photophobic as strong candidates. Check Ninja against sleep readability, Magnet against the available appliances and the dryer against the wall fan. Treat Conductor as a group experiment and Mimic as the highest risk to audio trust. Check whether the electric racket or vacuum dominates despite noise. Retain a variant only if players change how they hunt and can explain why.
+Keep Fatso, Drama Queen, Drunk and Photophobic as strong candidates. Check Magnet against the available appliances and the dryer against the wall fan. Check whether the electric racket or vacuum dominates despite noise. Retain a variant only if players change how they hunt and can explain why.
+
+## Deferred variants
+
+Keep these sketches out of active playtests, counters and encounters.
+
+- **Ninja.** Skims furniture almost silently, crawls behind frames and tickles the child at close range. Show the child's reaction when it disturbs sleep. Slow takeoff gives hands or swatter a chance. Light freezes it briefly. Wind breaks its approach and a pillow covers a corner. Sidesteps along walls and squeaks when startled. Keep its silhouette readable and respect normal sleep tolerance.
+- **Mimic.** Hovers to project a repeating buzz from a nearby surface. Its abdomen inflates while projecting. Follow real movement with light or flour, interrupt hovering with wind or clap while it concentrates. Sometimes gets the pitch wrong. Never imitate footsteps, doors or critical warnings. Drop this idea if players stop trusting audio.
+- **Conductor.** Hovers behind a group, waving its legs and coordinating nearby approaches with rhythmic buzzing. Scatter the group with wind, suction or a pillow. Interrupt the stationary leader with hands or a thrown slipper. Keeps conducting when alone. Cannot spawn insects or exceed simultaneous harassment limits.
 
 ## Other possibilities
 

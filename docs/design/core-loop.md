@@ -1,4 +1,4 @@
-# Summer nights
+# Current bedroom rules
 
 **Implemented** — Current prototype rules. Values can be tuned. See the [release scope](../game-design.md).
 
@@ -6,15 +6,24 @@
 
 Enter starts the clock. WASD follows camera yaw. Mouse look turns the child. Esc pauses and releases the pointer or resumes. Hold Shift to crawl quietly, Space to jump or C beside the bed to climb. Aim with the mouse and click to swing when the crosshair turns green. Q cycles owned weapons. Practice allows all weapons without unlocking them. F switches the wall fan. E near the bed attempts sleep and E again cancels. M toggles sound. H toggles the short camera kick. At the menu P starts one-mosquito practice without a clock, sleep, parents or rewards. Another mosquito appears 1.4 seconds after a kill. P returns to night one.
 
-## Loop
+## Night and sleep
 
 - Six mosquitoes, 90 seconds. Only flying mosquitoes within 1.5 meters of the head count. Resting, stunned and distant mosquitoes do not disturb sleep. After a 1.5-second grace period, exceeding tolerance wakes the child once any parent check has ended. Base tolerance is one nearby mosquito, plus one with the fan. Muting audio has no gameplay effect. Ten uninterrupted seconds earn a star. The last five seconds warn of a final parent check. Being out of bed at zero means grounding and no star. Pretending to sleep avoids grounding but earns no star. Grounding lasts for the result screen only.
+
+## Combat
+
 - Start with a silent two-handed clap (1.18 m reach, 40% kill chance). The swatter and electric racket reach 2.15 m. The swatter has a 65% kill chance on contact and adds 13 noise. The electric racket has 95% and adds 41. Hold after swinging to zap flying targets in the crosshair for 18 noise per second plus 25 per zap. The crosshair helps aim. After an 80 ms windup the racket checks a right-to-left arc for 80 ms using current aim and reach. One contact per swing. A miss can scare nearby insects. Survivors fall silent for 1.6 to 2.7 seconds before escaping.
 - Each mosquito has its own directional buzz and changing pitch. It wanders, approaches an ear, passes by and seeks a wall to rest. Resting insects go silent. The fan reduces wing volume.
+
+## Parents
+
 - Movement, landing and fan switches add noise. Noise decays over time. At 100 the parents check in five seconds. Being in bed fools them even if the buzzing wakes you right after. Being caught awake costs eight seconds. If that uses up the clock, it counts as the final check.
-- In the morning notebook, click or press 1/2/3 to equip or purchase. The swatter costs one star and unlocks access to the electric racket for two additional stars. Purchases equip immediately. U buys one extra tolerance for one star, up to two upgrades. Enter advances to the next night. Add one insect each night up to nine. Progress lasts for the current session.
 
 The parent check plays approaching footsteps and a door cue from the hallway. M silences these cues without changing the check.
+
+## Morning
+
+- In the morning notebook, click or press 1/2/3 to equip or purchase. The swatter costs one star and unlocks access to the electric racket for two additional stars. Purchases equip immediately. U buys one extra tolerance for one star, up to two upgrades. Enter advances to the next night. Add one insect each night up to nine. Progress lasts for the current session.
 
 ## Playtest
 

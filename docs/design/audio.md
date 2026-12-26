@@ -1,0 +1,23 @@
+# What the child hears
+
+**Summer direction.** Cicadas are required. The placement and mix below are trials. [Current cues](core-loop.md) and [asset credits](../../AUDIO-CREDITS.md) describe the prototype.
+
+## Build the room by ear
+
+| Layer | Sound list | Placement and timing |
+|---|---|---|
+| Outside | Cicadas | Start with a broad chorus beyond the window. Use long uneven swells and quiet gaps. Soften it behind closed glass. Avoid a single moving high note that resembles prey. |
+| Neighborhood | Distant dog, passing motorcycle, neighbors watching a match | Try one rare event at a time, well beyond the window. Leave stretches with only insects. |
+| Weather | Leaves, rain on the sill, distant thunder, drips after rain | Choose a weather bed for the night. Test masking separately before changing suspicion. |
+| Hall | Muffled TV, a chair shifting, snoring, slippers, door latch | Anchor at the door. Reserve approaching footsteps and the latch for real inspections. |
+| Bedroom | Fan motor and periodic click, curtain rustle, mattress springs, sheets | Tie sounds to motion. Stop the motor when switched off. Keep the pillow perspective intimate. |
+| Hunt | Individual wings, palms, mesh snap, electrical crack, falling slipper | Track each real source. Preserve direction at the ear. A successful group strike leaves the exterior audible. |
+
+## Swarm mix test
+
+1. Establish cicadas alone, then add the fan and TV. Listen from the pillow and across the room. Check loop seams and whether anyone mistakes the chorus for a target.
+2. Replay the same close pass with one, six and nine flyers at unchanged output volume. Compare headphones and laptop speakers. Prioritize the nearest approach and limit the combined level of distant wings. Listen for clipping and lost direction.
+3. Trigger a group kill during footsteps. Compare one shared impact accent with overlapping strikes. Check that surviving wings and the warning remain identifiable.
+4. After several nights record missed warnings, wrong turns, requests to lower volume, muting and relief after kills. Test separate wing, room, weapon and warning levels if needed. Repeat muted with visual warnings.
+
+Mix volume never changes gameplay suspicion. Source free recordings only when needed, credit each one and measure web download size before adding more layers.
