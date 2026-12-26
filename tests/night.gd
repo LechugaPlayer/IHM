@@ -13,7 +13,9 @@ func _initialize() -> void:
 	root.add_child(g)
 	await process_frame
 	g.set_physics_process(false)
-	check(g.WINGS.loop_mode==AudioStreamWAV.LOOP_FORWARD and g.WINGS.get_length()>1.0,"wing WAV imported as a forward loop")
+	check(g.WINGS.size()==6,"Six Enhanced recordings")
+	for sample in g.WINGS:
+		check(sample.loop_mode==AudioStreamWAV.LOOP_FORWARD and sample.get_length()>2.0,"Forward loop "+sample.resource_path)
 	g.swats.approach(5.0,false)
 	check(g.swats.hall.stream==g.swats.STEPS[0],"parent approach starts at the doorway")
 	g.swats.approach(0.48,false)

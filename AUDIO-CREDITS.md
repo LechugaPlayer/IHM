@@ -1,8 +1,8 @@
-# I Hate Mosquitoes — sound credits
+# I Hate Mosquitoes â€” sound credits
 
 ## Suggested itch.io credits
 
-Sound effects by Kenney (Impact Sounds, Digital Audio, Interface Sounds and RPG Audio), artisticdude (RPG Sound Pack) and allistersandwich (mosquito.wav). Edited and mixed for I Hate Mosquitoes. Source audio listed under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Sound effects by Kenney (Impact Sounds, Digital Audio, Interface Sounds and RPG Audio), artisticdude (RPG Sound Pack) IanFSA (Mosquito 2 Edit and Mosquito 1 Edit) and allistersandwich (mosquito.wav). Edited and mixed for I Hate Mosquitoes. Source audio listed under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Provenance, 2026-12-23
 
@@ -31,13 +31,13 @@ Rebuild with Python and FFmpeg using source-assets/generators/audio.py. Output i
 
 Add a row for each future external sound, with creator, original URL, license, download source and edits. Keep paid, trial and unclear-license material out of the release.
 
-## Enhanced wing candidates (local review only, 2026-12-26)
+## Enhanced flight loops, 2026-12-26
 
-These six loops are separate from the CC0 assets above. The game still plays allistersandwich's wings.wav. The uploader name and license of each preview remain unverified. Check each original page and record its creator, license and required attribution before distributing any derivative.
+IanFSA released both recordings under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The downloaded previews are preserved in source-assets/audio. The earlier wings.wav remains available for comparison in Listen.cmd.
 
-| Review loops | Freesound source | User-downloaded mono MP3 preview | License |
-|---|---|---|---|
-| A1, A2, A3 Enhanced | [662969](https://freesound.org/s/662969/) | [662969_4287394-lq.mp3](https://cdn.freesound.org/previews/662/662969_4287394-lq.mp3) | Unverified |
-| B1, B2, B3 Enhanced | [662970](https://freesound.org/s/662970/) | [662970_4287394-lq.mp3](https://cdn.freesound.org/previews/662/662970_4287394-lq.mp3) | Unverified |
+| Runtime loops | Creator and original | Downloaded source |
+|---|---|---|
+| A1–A3 Enhanced | IanFSA, [Mosquito 2 Edit.wav](https://freesound.org/people/IanFSA/sounds/662969/) | [662969_4287394-lq.mp3](https://cdn.freesound.org/previews/662/662969_4287394-lq.mp3) |
+| B1–B3 Enhanced | IanFSA, [Mosquito 1 Edit.wav](https://freesound.org/people/IanFSA/sounds/662970/) | [662970_4287394-lq.mp3](https://cdn.freesound.org/previews/662/662970_4287394-lq.mp3) |
 
-Each Enhanced edit isolates moving harmonics, synthesizes additional overtones from the fundamental, crossfades 380 ms at the loop boundary and matches loudness to -25 LUFS. The edits were reviewed locally as 44.1 kHz mono WAVs. No preview audio or derivatives are bundled in this branch.
+Run source-assets/generators/wings.py with the Python bundled with Blender 5.0 and FFmpeg on PATH. It isolates moving harmonics, synthesizes overtones, crossfades 380 ms and matches each loop to -25 LUFS. Reimport in Godot after rebuilding.

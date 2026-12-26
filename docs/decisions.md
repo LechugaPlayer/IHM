@@ -39,3 +39,8 @@ Aim for a short, funny itch.io session that runs in a desktop browser. Keep the 
 A country stays unnamed so players can recognize their own summer through the room and the sound of cicadas. Five stable traits let an ordinary mosquito become a recognizable rival without a new species. Defer misleading audio, near-silent attacks and coordinated groups until ordinary swarms are readable.
 
 The calendar guarantees completion even for an all-grounded run. Powerful permanent purchases and mastery reward continued attempts during a losing streak. Measure recovery across nights before balancing away an easy win. Kill odds remain tunable. Judge a mass kill by the sudden relief as well as the impact.
+
+## Enhanced wing preparation
+
+Use NumPy 1.26.4 (BSD-3-Clause) bundled with Blender 5.0 for offline Fourier transforms and FFmpeg for decoding and loudness. A fixed equalizer missed the moving overtones. This reproduces the selected edits without a runtime dependency. Preserve the reviewed mono PCM and share the six streams across all flyers. Only the audio random generator chooses a loop, start time and trim.
+Godot 4.8 single-thread Web release, identical export preset, before and after adding PCM loops. The pack grew from 1,469,556 to 3,262,764 bytes (gzip from 1,357,579 to 2,875,657). Keep PCM for the listening baseline to avoid another lossy encode of MP3 previews.

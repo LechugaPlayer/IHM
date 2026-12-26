@@ -45,7 +45,7 @@ Run the import on a fresh checkout before using either launcher. The last comman
 
 ## Audio
 
-Open Listen.cmd to preview 11 effects without gameplay or spatial processing. Press Space to stop a loop. See [AUDIO-CREDITS.md](AUDIO-CREDITS.md) for original creators, links and license information. Keep the source WAVs and OGGs under source-assets/audio and the Godot import settings next to the 11 runtime WAVs.
+Open Listen.cmd to preview the six Enhanced loops with F1–F6 and the original 11 effects without gameplay or spatial processing. Press Space to stop a loop. See [AUDIO-CREDITS.md](AUDIO-CREDITS.md) for original creators, links and license information. Keep the source WAVs and OGGs under source-assets/audio and the Godot import settings next to the runtime WAVs.
 
 To rebuild, run python source-assets/generators/audio.py with FFmpeg on PATH, then run the Godot import and tests above. No audio editor or service is needed to play the game.
 

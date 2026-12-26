@@ -23,7 +23,14 @@ var room := Room.new()
 var hud := HUD.new()
 const Insect = preload("../mosquito/mosquito.gd")
 var bugs: Array[Insect] = []
-const WINGS := preload("res://assets/audio/wings.wav")
+const WINGS: Array[AudioStreamWAV] = [
+	preload("res://assets/audio/A1-Enhanced.wav"),
+	preload("res://assets/audio/A2-Enhanced.wav"),
+	preload("res://assets/audio/A3-Enhanced.wav"),
+	preload("res://assets/audio/B1-Enhanced.wav"),
+	preload("res://assets/audio/B2-Enhanced.wav"),
+	preload("res://assets/audio/B3-Enhanced.wav")
+]
 var swats := preload("res://src/audio/swats.gd").new()
 var practice := false
 var respawn := 0.0
@@ -79,8 +86,12 @@ func _ready() -> void:
 func spawn_bug(pos: Vector3, delay: float) -> void:
 	var bug := room.mosquito()
 	bug.position = pos
-	bug.pitch = swats.audio_rng.randf_range(0.87,1.09)
-	bug.setup(WINGS,delay)
+	var rng := swats.audio_rng
+	var sample := WINGS[rng.randi_range(0,WINGS.size()-1)]
+	bug.pitch = rng.randf_range(0.94,1.06)
+	bug.wing_trim_db = rng.randf_range(-1.5,1.5)
+	bug.wing_offset = rng.randf()*sample.get_length()
+	bug.setup(sample,delay)
 	bugs.append(bug)
 
 func start_night(single := false) -> void:

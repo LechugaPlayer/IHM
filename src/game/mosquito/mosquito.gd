@@ -7,6 +7,8 @@ var goal := Vector3.ZERO
 var velocity := Vector3.ZERO
 var phase := randf()*TAU
 var pitch := 1.0
+var wing_trim_db := 0.0
+var wing_offset := 0.0
 var model := preload("res://assets/mosquitoes/Mosquito.glb").instantiate()
 var left: Node3D
 var right_wing: Node3D
@@ -317,6 +319,6 @@ func fly(dt: float, camera: Camera3D, quiet: bool, movement := Vector3.ZERO, sti
 		rotation.z = PI
 	var distance := eye.distance_to(position)
 	voice.pitch_scale = pitch + pace*0.037 + sin(phase*18)*0.022
-	voice.volume_db = -80 if quiet or not flying else clampf(-10-8*distance,-58,-12)
+	voice.volume_db = -80 if quiet or not flying else clampf(-10-8*distance,-58,-12)+wing_trim_db
 	if not quiet and flying and not voice.playing:
-		voice.play(fmod(phase,1.0))
+		voice.play(wing_offset)
