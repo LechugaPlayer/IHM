@@ -63,6 +63,8 @@ const FINAL_CHECK := 5.0
 var muted := false
 var inspector: Node2D
 var still_time := 0.0
+var visitors := 0
+var approach_delay := 0.0
 
 func _ready() -> void:
 	add_child(room)
@@ -82,6 +84,8 @@ func spawn_bug(pos: Vector3, delay: float) -> void:
 
 func start_night(single := false) -> void:
 	still_time = 0
+	visitors = 0
+	approach_delay = 0
 	if inspector:
 		inspector.reset()
 	if practice or single:
@@ -101,7 +105,10 @@ func start_night(single := false) -> void:
 		spawn_bug(Vector3(-0.68,1.14,1.1),1.4)
 	else:
 		for i in starting_count + mini(night-1, 3):
-			spawn_bug(Vector3(-1.5+2.4*(i%3),1.25,-2.6+2.5*floori(i/3.0)),1.0+i*0.65)
+			var start := Vector3(-3.8+3.6*(i%3),1.25,-2.6+2.5*floori(i/3.0))
+			if i%3 == 0:
+				start.y = 2.15
+			spawn_bug(start,1.0+i*0.65)
 	room.door_light.visible = false
 	room.kid.position = Vector3(0,0,2.8)
 	room.camera.rotation = Vector3(-0.08,0.38,0)
@@ -461,6 +468,29 @@ func move_kid(dt: float) -> void:
 			make_noise(12*dt)
 	room.kid.position = next
 
+func update_flight(dt: float, movement: Vector3) -> void:
+	approach_delay = maxf(0,approach_delay-dt)
+	var first_side := 0.0
+	if visitors > 0:
+		for bug in bugs:
+			if bug.mode == Insect.Mode.APPROACH or bug.mode == Insect.Mode.PASS:
+				first_side = bug.side
+				break
+	# Count starts until both visitors leave. A retreat or kill cannot open
+	# a revolving slot while the other insect is still making its pass.
+	if first_side == 0 and visitors > 0:
+		visitors = 0
+		approach_delay = randf_range(1.2,2.4)
+	for bug in bugs:
+		var roaming := bug.mode == Insect.Mode.ROAM
+		var allowed := practice or (visitors < 2 and approach_delay <= 0)
+		bug.fly(dt,room.camera,muted,movement,still_time,allowed,-first_side)
+		if not practice and roaming and (bug.mode == Insect.Mode.APPROACH or bug.mode == Insect.Mode.PASS):
+			visitors += 1
+			approach_delay = 0.65
+		if fan_on:
+			bug.voice.volume_db -= 6
+
 func _physics_process(dt: float) -> void:
 	if paused:
 		return
@@ -484,10 +514,7 @@ func _physics_process(dt: float) -> void:
 		room.fan.rotate_z(dt*9)
 	position_eyes()
 	burst = maxf(0,burst-dt)
-	for bug in bugs:
-		bug.fly(dt,room.camera,muted,movement,still_time)
-		if fan_on:
-			bug.voice.volume_db -= 6
+	update_flight(dt,movement)
 	pick()
 	if not sleeping and burst <= 0.12:
 		swing = maxf(0,swing-dt)

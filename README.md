@@ -78,7 +78,10 @@ Run the overlay regression with the same Godot executable as above. The graphica
 & $g --headless --script tests/flight.gd
 & $g --headless --script tests/personality.gd
 & $g --headless --script tests/hunting.gd
+& $g --headless --script tests/coordination.gd
 & $g --audio-driver Dummy --script tests/flight_debug.gd
 ```
 
 To try hunting, press P, F1 and F5. Leave free flight off. Stay still and look around until the inspector shows a bait hover. Aim and clap before the pass. When the buzz stops at a wall, hold Shift to approach. Compare that with walking straight at the same perch. Watch for a wing twitch and the reaction countdown.
+
+For a swarm, press Enter and F1. The inspector counts deliberate visitors and shows the wait before the next approach. The nearby count in the main HUD includes every flying insect in earshot. Press F2 to clear the detail panels.

@@ -87,3 +87,6 @@ Both changes are integrated on main.
 2. `ai/flight` builds on the inspector with eight roaming maneuvers, fixed pass targets, wall landings, bed clearance and F6 free flight. Automated checks cover two minutes of seeded motion and both perches. Playtest whether hovering gives enough time to line up a clap and whether the passes feel readable.
 3. `ai/personality` adds five traits, fear, fatigue and inspector presets directly to the existing flight states. Compare retry timing after a scare and whether repeated escapes create a usable opportunity for a clap.
 4. `ai/hunting` adds stillness bait, a short hover, stalking, delayed scares and a silent takeoff warning. A missed swing no longer cancels stun. Compare the seeded hover and a quiet wall approach in practice before tuning swarm coordination.
+5. `ai/coordination` limits deliberate visitors, staggers ear approaches and leaves recovery gaps. The inspector shows visitors separately from nearby flyers.
+
+Batch 2 is complete with all five branches in sequence. Next playtest immediate sleep with and without the fan, then compare hunting one visitor with chasing the whole swarm. The fan remains strong in seeded tests.

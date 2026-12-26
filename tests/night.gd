@@ -39,6 +39,8 @@ func _initialize() -> void:
 	g.bedtime()
 	g.view()
 	check(not g.room.arm.visible,"sleep hides racket")
+	for bug in g.bugs:
+		bug.position = Vector3.ZERO
 	g.tick_night(1.6)
 	check(g.sleeping and g.nearby_buzzers()==0,"distant mosquitoes do not interrupt sleep")
 	g.tick_night(8.5)
@@ -48,6 +50,8 @@ func _initialize() -> void:
 	g.room.kid.position.x = -3
 	g.bedtime()
 	var pillow: Vector3 = g.room.camera.position
+	for bug in g.bugs:
+		bug.position = Vector3.ZERO
 	g.bugs[0].position = pillow + Vector3.RIGHT
 	g.bugs[1].position = pillow + Vector3.UP*(g.wake_radius+0.01)
 	g.bugs[2].position = pillow

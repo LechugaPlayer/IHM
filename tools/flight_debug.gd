@@ -172,9 +172,13 @@ func _draw() -> void:
 			draw_circle(end,5,color,false,2)
 		draw_arc(p,19 if selected==bug else 12,0,TAU,32,color,2)
 		var box := Rect2(clampf(p.x-72,0,1136),p.y-78,144,46)
+		if detail:
+			box.position.x = clampf(box.position.x,320,804)
+		elif box.position.y<184:
+			box.position.x = maxf(320,box.position.x)
 		for attempt in tags.size()+1:
 			if box.position.y<70:
-				box.position.y = p.y+30
+				box.position.y = maxf(70,p.y+30)
 			var overlaps := false
 			for other in tags:
 				if box.intersects(other):
@@ -221,6 +225,17 @@ func _draw() -> void:
 	label(Vector2(30,374),"Acceleration   %.1f m/s²" % b.acceleration.length())
 	if game.practice:
 		label(Vector2(30,403),"F6   Free flight   "+("ON" if free_flight else "OFF"),Color.SKY_BLUE)
+	else:
+		var active := 0
+		for insect in game.bugs:
+			if insect.mode == Bug.Mode.APPROACH or insect.mode == Bug.Mode.PASS:
+				active += 1
+		var status := "Open"
+		if game.visitors == 2:
+			status = "Waiting for exits"
+		elif game.approach_delay>0:
+			status = "Wait %.1f s" % game.approach_delay
+		label(Vector2(30,403),"Visitors %d/2   %s" % [active,status],Color.SKY_BLUE)
 	label(Vector2(30,427),"Still %.1f s   %s" % [game.still_time,"Bait ready" if game.still_time>=2 and not b.free_flight and b.fear<0.2 else ""])
 	draw_rect(Rect2(952,80,312,313),Color("12213bef"))
 	label(Vector2(966,106),"#%d   /   %s" % [game.bugs.find(b)+1,personality(b)],Color.SKY_BLUE)

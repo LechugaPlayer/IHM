@@ -1,6 +1,6 @@
 # Mosquito behavior and fair frustration
 
-**Design and playtest ideas.** The [current rules](core-loop.md) cover the implemented traits, fear, fatigue and flight. The transition table and examples below are playtest proposals.
+**Design and playtest ideas.** The [current rules](core-loop.md) cover the implemented traits, fear, fatigue, flight, hunting and swarm coordination. The transition table and examples below are playtest proposals.
 
 The child wants ten quiet seconds. Killing every mosquito is optional. A good encounter costs the player **time** spent hunting, **attention** diverted from another task or **composure** when a noisy shortcut starts looking attractive. The player should be able to explain a setback and name something to try next.
 

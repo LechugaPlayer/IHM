@@ -24,6 +24,12 @@ The parent check plays approaching footsteps and a door cue from the hallway. M 
 
 During overlapping visits the HUD and footsteps follow the earlier inspection. Excess buzzing resets quiet progress immediately, even during the initial grace period or while pretending. The grace period starts only on getting into bed.
 
+## Swarm coordination
+
+Normal nights start with mosquitoes spread across the room, including above the bed. Up to two mosquitoes may deliberately approach or pass the child together. The second starts at least 0.65 seconds later and aims for the opposite ear. Other insects keep roaming or seek a perch, with longer-resting personalities more likely to land.
+
+Once two have committed, neither is replaced until both leave. When the last visitor disengages, gets stunned or dies, new approaches pause for 1.2–2.4 seconds. Other flight and escapes continue. This gives the child a break from deliberate visits without guaranteeing silence. Sleep still counts every nearby flyer. Practice skips coordination.
+
 ## Hunting
 
 - Stay still while awake for two seconds to bait a visitor. Looking around is fine. Moving, swinging, charging or trying to sleep resets the wait. A calm mosquito (fear below 0.2) finishes roaming sooner and aims in front of an ear. When it reaches that point it hesitates for 0.36 seconds before passing. Turning to aim leaves the hover target in place.

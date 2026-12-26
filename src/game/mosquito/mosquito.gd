@@ -137,7 +137,7 @@ func seek_wall() -> void:
 	else:
 		goal = Vector3(randf_range(-4.6,4.6),height,HIGH.z)
 
-func fly(dt: float, camera: Camera3D, quiet: bool, movement := Vector3.ZERO, still_time := 0.0) -> void:
+func fly(dt: float, camera: Camera3D, quiet: bool, movement := Vector3.ZERO, still_time := 0.0, allowed := true, open_side := 0.0) -> void:
 	var eye := camera.position
 	var right := camera.basis.x
 	timer -= dt
@@ -180,8 +180,13 @@ func fly(dt: float, camera: Camera3D, quiet: bool, movement := Vector3.ZERO, sti
 					roam()
 				elif fear > 0.1+0.55*persistence:
 					timer = 0.25
+				elif not allowed:
+					if randf() < 0.15+0.4*rest_preference:
+						seek_wall()
+					else:
+						roam()
 				else:
-					side = -1.0 if randf()<0.5 else 1.0
+					side = open_side if open_side != 0 else (-1.0 if randf()<0.5 else 1.0)
 					mode = Mode.APPROACH
 					timer = 4.0
 			Mode.PASS:
