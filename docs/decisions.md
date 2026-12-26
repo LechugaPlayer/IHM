@@ -54,3 +54,7 @@ Use the camera as the audio listener, matching the positional player and its ste
 Sum squared linear gains for independent wing loops. Above 0.004 (about -24 dB combined), scale distant voices toward that budget. Blend the contribution and correction smoothly over squared distance from 0.8 m to 1.5 m so a passing insect never switches groups abruptly. This estimate is not a peak limiter. Apply the fan reduction separately so it is never normalized away.
 
 Godot 4.8 desktop with Dummy audio, fixed test layout and seed 426. With 49 background flyers at 1.51 m the gain power went from 0.03505 to 0.004, while one flyer at 38 cm retained its level. With five background flyers it stayed at 0.00331. Reproduce with tests/swarm.tscn.
+
+## Bedroom audio
+
+The 18 mono Vorbis cues occupy 575,565 bytes. The Godot 4.8 single-thread web pack grew from 3,263,564 to 3,904,500 bytes. Keep licensed private auditions outside assets. Use Godot stream playback on web to run the same master limiter (+4 dB input, -1 dB ceiling) as desktop. This can add browser latency, so check swing timing on the target host. Separate sound RNG keeps the event schedule independent of gameplay.

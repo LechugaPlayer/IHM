@@ -107,6 +107,6 @@ Listener distance comes first. A close pass should be easy to locate and stop be
 3. **Implemented** `audio/flight-response` centers falloff on close passes and limits pitch variation from speed. Check the approach, closest point and departure on headphones.
 4. **Implemented** `audio/swarm-mixing` keeps the first 80 cm at full priority and reduces crowded background voices. Desktop checks passed at 1, 6, 9, 20 and 50. Confirm left/right tracking, fatigue, seams and warning audibility by ear before merging.
 
-5. **Source review** `audio/room-ambience` adds a [listening page](ambience.html) and [candidate credits](../AUDIO-CREDITS.md). Audition the outdoor bed, hall voices, TV and intermittent street sounds before choosing clips. No runtime changes.
+5. **Implemented** `audio/room-ambience` adds the [room mix](design/audio.md), warning priority, randomized events, movement sounds and master limiter. Check browser latency, relative levels and fatigue on headphones and speakers. Include the dog attribution in release credits.
 
 Batch 4 has reached five branches. Review the stacked tip on `audio/room-ambience` and integrate this batch before starting another branch.

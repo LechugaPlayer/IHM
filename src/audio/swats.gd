@@ -17,7 +17,7 @@ func _ready() -> void:
 	hall.position = Vector3(4,0.5,-4.2)
 	hall.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
 	button.position = Vector3(1.3,1.65,-4.04)
-	button.stream = preload("res://assets/audio/switch.wav")
+	button.stream = preload("res://assets/audio/room/click.ogg")
 	button.volume_db = -12
 	contact.volume_db = -6
 

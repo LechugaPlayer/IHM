@@ -31,6 +31,7 @@ const WINGS: Array[AudioStreamWAV] = [
 	preload("res://assets/audio/B2-Enhanced.wav"),
 	preload("res://assets/audio/B3-Enhanced.wav")
 ]
+var ambience := preload("res://src/audio/ambience.gd").new()
 var swats := preload("res://src/audio/swats.gd").new()
 var practice := false
 var respawn := 0.0
@@ -80,6 +81,7 @@ func _ready() -> void:
 	shop.game = self
 	add_child(shop)
 	add_child(swats)
+	add_child(ambience)
 	start_night()
 	waiting = true
 
@@ -102,6 +104,7 @@ func start_night(single := false) -> void:
 		inspector.reset()
 	if practice or single:
 		weapon = Weapon.HANDS
+	ambience.stop_all()
 	swats.stop_all()
 	swats.last_beat = -1
 	practice = single
@@ -187,6 +190,8 @@ func bedtime() -> void:
 	if not near_bed():
 		say("Get closer to the turquoise bed")
 		return
+	if not muted:
+		ambience.rustle()
 	sleeping = true
 	time_in_bed = 0
 	charging = false
@@ -203,6 +208,8 @@ func bedtime() -> void:
 	notice = 0
 
 func wake() -> void:
+	if not muted:
+		ambience.rustle()
 	sleeping = false
 	slept = 0
 	room.kid.position = Vector3(-4,1,0)
@@ -350,6 +357,7 @@ func pause_play(value: bool) -> void:
 	for bug in bugs:
 		bug.voice.stream_paused = value
 	swats.pause_all(value)
+	ambience.pause_all(value)
 	hud.queue_redraw()
 
 func _notification(what: int) -> void:
@@ -387,6 +395,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			muted = not muted
 			if muted:
 				swats.stop_all()
+				ambience.stop_all()
+				for bug in bugs:
+					bug.voice.volume_db = -80
 		if waiting:
 			if event.keycode in [KEY_ENTER,KEY_P]:
 				start_night(event.keycode == KEY_P)
@@ -420,6 +431,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				KEY_C:
 					if near_bed() and room.kid.position.y < 0.1:
 						climbing = true
+						if not muted:
+							ambience.rustle()
 						vertical = 0
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not waiting and not done and not sleeping and swing <= 0 and not climbing:
@@ -479,6 +492,11 @@ func move_kid(dt: float) -> void:
 	vertical -= 16*dt
 	next.y = maxf(floor_y,minf(2.18,p.y+vertical*dt))
 	if next.y <= floor_y:
+		if not muted and not crawling:
+			if bed and vertical < -3:
+				ambience.rustle()
+			elif not bed:
+				ambience.walk(p.distance_to(Vector3(next.x,p.y,next.z)),vertical < -3)
 		if vertical < -3:
 			make_noise(23)
 		vertical = 0
@@ -548,6 +566,8 @@ func _physics_process(dt: float) -> void:
 	else:
 		still_time += dt
 	room.door_light.visible = warning > 0 or final_check()
+	if not muted:
+		ambience.tick(dt,fan_on,room.door_light.visible)
 	swats.approach(remaining if final_check() else warning,muted)
 	if fan_on:
 		room.fan.rotate_z(dt*9)
@@ -574,5 +594,6 @@ func _physics_process(dt: float) -> void:
 	if inspector and inspector.visible:
 		inspector.record()
 	if done:
+		ambience.stop_all()
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	hud.queue_redraw()

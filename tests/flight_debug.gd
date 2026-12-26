@@ -85,6 +85,7 @@ func _initialize() -> void:
 		game._physics_process(1.0/60)
 	check(is_equal_approx(panel.selected.phase,phase+1.0/60))
 	game.swats.stop_all()
+	game.ambience.stop_all()
 	game.bugs[0].voice.stop()
 	await create_timer(0.35).timeout
 	if failures == 0:

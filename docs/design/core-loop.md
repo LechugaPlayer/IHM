@@ -53,3 +53,7 @@ Flight builds fatigue, especially during passes and escapes. Each escape adds 0.
 ## Playtest
 
 Check a remote miss, an overhead miss and a close swing. Distinguish a surviving insect from a missed attack. Compare sneaking to bed with a noisy sprint. Try fake sleep and a genuine ten-second win. Check readability, audio fatigue and whether the fan is too obvious a choice.
+
+### Bedroom audio
+
+Walking and landing on the floor play randomized bare feet. Climbing onto the bed, landing there, sleeping and waking rustle the sheets. F controls the motor and switch. The [ambient mix](audio.md) runs in practice and ordinary nights. Only existing gameplay actions and nearby flyers affect noise and sleep.

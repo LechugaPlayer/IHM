@@ -24,6 +24,7 @@ $g = (Get-ChildItem build/godot/*console.exe).FullName
 & $g --headless --script tests/combat.gd
 & $g --headless --script tests/randomness.gd
 & $g --headless --script tests/wings.gd
+& $g --headless --script tests/ambience.gd
 & $g --headless res://tests/swarm.tscn
 & $g --audio-driver Dummy --script tests/capture.gd
 .\Play.cmd
@@ -93,3 +94,7 @@ Run the overlay regression with the same Godot executable as above. The graphica
 To try hunting, press P, F1 and F5. Leave free flight off. Stay still and look around until the inspector shows a bait hover. Aim and clap before the pass. When the buzz stops at a wall, hold Shift to approach. Compare that with walking straight at the same perch. Watch for a wing twitch and the reaction countdown.
 
 For a swarm, press Enter and F1. The inspector counts deliberate visitors and shows the wait before the next approach. The nearby count in the main HUD includes every flying insect in earshot. Press F2 to clear the detail panels.
+
+### Room sound rebuild
+
+The playable clips are checked in. To rebuild them, run `python source-assets/generators/ambience.py` with FFmpeg on PATH and the [credited Freesound downloads](AUDIO-CREDITS.md) in Downloads, or pass the input directory as the first argument. Keep the original Freesound ID prefixes. Reimport in Godot. Local private recordings are optional and stay under build/audio-review. Play.cmd runs the editor build. The export uses public assets only.
