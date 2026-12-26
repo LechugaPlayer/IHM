@@ -79,8 +79,9 @@ Pass when the insect stays readable over light and dark surfaces and the reason 
 1. `fix/parent-checks` covers overlapping countdowns and interrupted sleep from the [prototype review](code-review.md). Regression checks added.
 2. `docs/summer-design` revises design ownership, summer sound, campaign recovery and playtest order.
 
-Both changes are integrated in the local baseline. Confirm GitHub main before publishing the next batch.
+Both changes are integrated on main.
 
 ## Branch batch 2
 
 1. `ai/debug-tools` adds the optional [flight inspector](../README.md#mosquito-development-tools), practice seed and simulation controls. Verify tracking through a kill and respawn, then compare a repeatable approach with and without the overlay. Personality presets and live trait editing await actual behavior values.
+2. `ai/flight` builds on the inspector with eight roaming maneuvers, fixed pass targets, wall landings, bed clearance and F6 free flight. Automated checks cover two minutes of seeded motion and both perches. Playtest whether hovering gives enough time to line up a clap and whether the passes feel readable.

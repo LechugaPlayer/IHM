@@ -12,6 +12,15 @@ var left: Node3D
 var right_wing: Node3D
 var voice := AudioStreamPlayer3D.new()
 var side := 1.0
+enum Move { DRIFT, HOVER, DART, ZIGZAG, CIRCLE, GLIDE, DIVE, ASCEND }
+const LOW := Vector3(-5.65,0.14,-3.55)
+const HIGH := Vector3(5.72,3.27,4.2)
+var maneuver := Move.DRIFT
+var commitment := 0.0
+var heading := Vector3.ZERO
+var acceleration := Vector3.ZERO
+var flap_phase := 0.0
+var free_flight := false
 
 func setup(sample: AudioStreamWAV, delay: float) -> void:
 	add_child(model)
@@ -28,17 +37,51 @@ func setup(sample: AudioStreamWAV, delay: float) -> void:
 func roam() -> void:
 	mode = Mode.ROAM
 	timer = randf_range(1.2,2.7)
-	goal = Vector3(randf_range(-5,5),randf_range(0.65,2.85),randf_range(-3.4,3.4))
+	commitment = 0.0
+
+func choose_move() -> void:
+	maneuver = randi_range(Move.DRIFT,Move.ASCEND)
+	heading = Vector3.FORWARD.rotated(Vector3.UP,randf()*TAU)
+	if absf(position.x)>4.4:
+		heading.x = -signf(position.x)*maxf(absf(heading.x),0.6)
+	if absf(position.z)>2.6:
+		heading.z = -signf(position.z)*maxf(absf(heading.z),0.6)
+	heading = heading.normalized()
+	if maneuver == Move.DIVE or maneuver == Move.ASCEND:
+		if position.y < 1.35:
+			maneuver = Move.ASCEND
+		elif position.y > 2.25:
+			maneuver = Move.DIVE
+		heading = (heading*0.55 + (Vector3.UP if maneuver == Move.ASCEND else Vector3.DOWN)).normalized()
+	commitment = randf_range(0.65,1.05)
+	match maneuver:
+		Move.HOVER: commitment = randf_range(0.42,0.68)
+		Move.DART: commitment = 0.42
+		Move.CIRCLE: commitment = 1.45
+		Move.ZIGZAG: commitment = 1.0
+	commitment = minf(commitment,timer)
+	goal = (position+heading*1.8).clamp(LOW,HIGH)
+	if maneuver == Move.HOVER:
+		goal = position
+
+func take_off() -> void:
+	velocity = Vector3.LEFT*2.6 if position.x > 5.6 else Vector3.FORWARD*2.6
+	rotation = Vector3.ZERO
 
 func flee(eye: Vector3) -> void:
+	if mode == Mode.REST:
+		take_off()
 	mode = Mode.FLEE
 	timer = 0.55
 	var away := (position-eye).normalized()
 	goal = position + away*2.2 + Vector3(randf_range(-2,2),1,randf_range(-2,2))
 	goal.y = clampf(goal.y, minf(position.y+0.8,3.2),3.2)
-	velocity = (goal-position).normalized()*5.5
+	goal = goal.clamp(LOW,HIGH)
+	if position.distance_squared_to(goal)<0.64:
+		goal = position.move_toward(Vector3(0,2,0),2.4)
 
 func stun(direction: Vector3) -> void:
+	rotation = Vector3.ZERO
 	mode = Mode.STUN
 	timer = randf_range(1.6,2.7)
 	velocity = direction*2.6 + Vector3.DOWN
@@ -52,66 +95,127 @@ func fly(dt: float, camera: Camera3D, quiet: bool) -> void:
 	var right := camera.basis.x
 	timer -= dt
 	phase += dt
+	var old_velocity := velocity
 	if timer <= 0:
 		match mode:
 			Mode.ROAM:
-				side = -1.0 if randf()<0.5 else 1.0
-				mode = Mode.APPROACH
-				timer = 4.0
+				if free_flight:
+					roam()
+				else:
+					side = -1.0 if randf()<0.5 else 1.0
+					mode = Mode.APPROACH
+					timer = 4.0
 			Mode.PASS, Mode.FLEE:
 				mode = Mode.LAND
-				goal = Vector3(randf_range(-4.6,4.6),randf_range(1.3,2.7),4.2)
+				goal = Vector3(randf_range(-4.6,4.6),randf_range(1.3,2.7),HIGH.z)
 				if randf()<0.5:
-					goal = Vector3(5.72,randf_range(0.6,2.6),randf_range(-3,3))
-				timer = 5.5
+					goal = Vector3(HIGH.x,randf_range(0.6,2.6),randf_range(-3,3))
+				timer = 6.5
 			Mode.STUN:
 				flee(eye)
+			Mode.REST:
+				take_off()
+				roam()
 			_:
 				roam()
+
 	var speed := 1.25
+	var steering := 10.0
 	match mode:
+		Mode.ROAM:
+			commitment -= dt
+			if commitment <= 0:
+				choose_move()
+			match maneuver:
+				Move.DRIFT: speed = 0.86
+				Move.HOVER: speed = minf(0.55,position.distance_to(goal)*4)
+				Move.DART:
+					speed = 3.6
+					steering = 20
+				Move.ZIGZAG:
+					goal = (position+heading+heading.cross(Vector3.UP)*sin(commitment*TAU*2)).clamp(LOW,HIGH)
+					speed = 1.85
+					steering = 18
+				Move.CIRCLE:
+					goal = (position+heading.rotated(Vector3.UP,(1.45-commitment)*TAU/1.45)).clamp(LOW,HIGH)
+					speed = 1.65
+				Move.GLIDE: speed = 1.55
+				Move.DIVE, Move.ASCEND: speed = 1.75
 		Mode.APPROACH:
-			goal = eye + right*side*0.48
+			goal = (eye + right*side*0.48).clamp(LOW,HIGH)
 			speed = 2.05
 			if position.distance_to(goal)<0.42:
 				mode = Mode.PASS
-				goal = eye - right*side*1.4 - camera.basis.z*0.68
+				goal = (eye - right*side*1.4 - camera.basis.z*0.68).clamp(LOW,HIGH)
 				timer = 0.78
 		Mode.PASS:
-			speed = 3.35
+			speed = minf(3.35,position.distance_to(goal)*6)
+			steering = 18
 		Mode.FLEE:
-			speed = 5.5
+			speed = minf(5.5,position.distance_to(goal)*7)
+			steering = 29
 		Mode.LAND:
-			speed = 2.15
-			if position.distance_to(goal)<0.16:
+			var distance_left := position.distance_to(goal)
+			speed = minf(2.15,distance_left*5)
+			if distance_left < 0.055:
+				position = goal
 				mode = Mode.REST
 				timer = randf_range(1.4,3.2)
 				velocity = Vector3.ZERO
+				# Local up points away from the wall, nose points up.
+				basis = Basis(Vector3.FORWARD,Vector3.LEFT,Vector3.UP) if goal.x == HIGH.x else Basis(Vector3.RIGHT,Vector3.FORWARD,Vector3.UP)
+				model.rotation = Vector3.ZERO
 		Mode.REST:
 			if position.distance_to(eye)<0.85:
 				flee(eye)
 		Mode.STUN:
 			velocity.y -= 11*dt
+
 	var flying := is_buzzing()
 	if flying:
-		var desired := (goal-position).normalized()*speed
-		if mode == Mode.ROAM or mode == Mode.APPROACH:
-			desired += Vector3(sin(phase*8),sin(phase*12),cos(phase*7))*0.63
-		velocity = velocity.move_toward(desired,dt*15)
-	var next := (position+velocity*dt).clamp(Vector3(-5.65,0.14,-3.68),Vector3(5.72,3.27,4.2))
+		var desired := position.direction_to(goal)*speed
+		if mode == Mode.ROAM and maneuver == Move.DRIFT:
+			desired += Vector3(sin(phase*5),sin(phase*7),cos(phase*5))*0.28
+		# Climb before reaching the blanket or the taller headboard.
+		var ahead := position+desired*0.32
+		if absf(ahead.x+4)<1.65 and absf(ahead.z)<2.32:
+			var clearance := 1.88 if ahead.z < -1.4 else 1.32
+			if ahead.y < clearance:
+				desired.y = minf(2.6,(clearance-position.y)*4)
+		velocity = velocity.move_toward(desired,dt*steering)
+	var next := (position+velocity*dt).clamp(LOW,HIGH)
+	if mode == Mode.ROAM:
+		for axis in 3:
+			if (next[axis] == LOW[axis] and velocity[axis]<0) or (next[axis] == HIGH[axis] and velocity[axis]>0):
+				velocity[axis] *= -0.4
+				commitment = 0
 	if absf(next.x+4)<1.55 and absf(next.z)<2.18:
-		next.y = maxf(next.y,1.24)
+		var top := 1.82 if next.z < -1.52 else 1.24
+		if flying and position.y < top and next.y < top:
+			# Brake at the edge and climb instead of snapping up onto the bed.
+			velocity = Vector3.UP*maxf(1.5,velocity.y)
+			next = position+velocity*dt
+		else:
+			next.y = maxf(next.y,top)
 	if mode==Mode.STUN and next.y >= position.y and velocity.y<0:
 		velocity = Vector3.ZERO
 	position = next
-	var flap := sin(phase*91)*0.8 if flying else 0.0
+	acceleration = (velocity-old_velocity)/maxf(dt,0.0001)
+	var pace := velocity.length()
+	flap_phase += dt*(75+pace*7)
+	var flap := sin(flap_phase)*0.8 if flying else 0.0
 	left.rotation.z = -flap
 	right_wing.rotation.z = flap
-	if flying and velocity.length_squared() > 0.1:
-		model.rotation.y = lerp_angle(model.rotation.y,atan2(velocity.x,velocity.z),minf(1,dt*7))
-	rotation.z = PI if mode==Mode.STUN else velocity.x*0.09
+	if flying:
+		rotation = Vector3.ZERO
+		if velocity.length_squared() > 0.1:
+			model.rotation.y = lerp_angle(model.rotation.y,atan2(velocity.x,velocity.z),minf(1,dt*9))
+		model.rotation.x = lerpf(model.rotation.x,-velocity.y*0.13,minf(1,dt*8))
+		model.rotation.z = lerpf(model.rotation.z,clampf(-acceleration.dot(model.basis.x.normalized())*0.032,-0.5,0.5),minf(1,dt*9))
+	elif mode == Mode.STUN:
+		rotation.z = PI
 	var distance := eye.distance_to(position)
-	voice.pitch_scale = pitch + velocity.length()*0.037 + sin(phase*18)*0.022
+	voice.pitch_scale = pitch + pace*0.037 + sin(phase*18)*0.022
 	voice.volume_db = -80 if quiet or not flying else clampf(-10-8*distance,-58,-12)
 	if not quiet and flying and not voice.playing:
 		voice.play(fmod(phase,1.0))

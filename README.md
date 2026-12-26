@@ -57,15 +57,19 @@ In a debug build, start practice with P or a night with Enter, then press F1. Th
 | F3 | Select the next insect, including those outside the camera view |
 | F4 | Toggle the selected insect's last 90 simulation ticks |
 | F5 | Restart practice with seed 426. Repeat with identical input and timing to compare flight |
+| F6 | Restart seeded practice with attraction toggled. Free flight keeps the mosquito roaming until disturbed |
 | F7 | Toggle quarter-speed simulation |
 | F8 | Freeze or resume simulation. Camera look and audio remain live |
 | F9 | Advance one physics tick while frozen |
 
-The last transition is observed at tick boundaries. Personality, fear and fatigue have no runtime values yet. F5 resets the global random sequence for this practice round, including hit rolls. The next round returns to a random start.
+The white vector shows 0.22 seconds of current velocity. The colored line points to the steering target, which moves during circles and zigzags. The inspector shows the remaining maneuver time during roaming. Hide the overlay to restore attraction. F5 retains the current flight setting. Both restart keys reset the global random sequence for this practice round, including hit rolls. The next ordinary round returns to a random start.
+
+The last transition is observed at tick boundaries. Personality, fear and fatigue have no runtime values yet.
 
 Run the overlay regression with the same Godot executable as above. The graphical run also writes build/flight.png.
 
 ```powershell
 & $g --headless --script tests/flight_debug.gd
+& $g --headless --script tests/flight.gd
 & $g --audio-driver Dummy --script tests/flight_debug.gd
 ```

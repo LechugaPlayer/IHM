@@ -14,10 +14,14 @@ var slow := false
 var step := false
 var ticks := 0
 var seeded := false
+var free_flight := false
 var previous := -1
 var transition := "Observing"
 
 func reset(new_round := true) -> void:
+	free_flight = false
+	if game.practice and game.bugs.size():
+		game.bugs[0].free_flight = false
 	frozen = false
 	slow = false
 	step = false
@@ -42,12 +46,15 @@ func handle(key: Key) -> bool:
 		KEY_F4:
 			trails = not trails
 			trail.clear()
-		KEY_F5:
+		KEY_F5, KEY_F6:
 			if game.practice:
+				var observe := not free_flight if key == KEY_F6 else free_flight
 				seeded = false
 				seed(SEED)
 				game.start_night(true)
 				seeded = true
+				free_flight = observe
+				game.bugs[0].free_flight = observe
 		KEY_F7: slow = not slow
 		KEY_F8:
 			frozen = not frozen
@@ -67,6 +74,8 @@ func advance() -> bool:
 
 func record() -> void:
 	queue_redraw()
+	if free_flight and game.bugs.size():
+		game.bugs[0].free_flight = true
 	if game.done or game.bugs.is_empty():
 		select_bug(null)
 		return
@@ -107,6 +116,12 @@ func _draw() -> void:
 			continue
 		var p := cam.unproject_position(bug.position)
 		var color: Color = COLORS[bug.mode]
+		if selected == bug and bug.is_buzzing():
+			var tip := bug.position+bug.velocity*0.22
+			if cam.is_position_in_frustum(tip):
+				var v := cam.unproject_position(tip)
+				draw_line(p,v,Color.WHITE,2)
+				draw_circle(v,3,Color.WHITE)
 		if bug.is_buzzing() and not cam.is_position_behind(bug.goal):
 			var end := cam.unproject_position(bug.goal)
 			draw_line(p,end,Color(color,0.65),1.5)
@@ -123,11 +138,26 @@ func _draw() -> void:
 	if not detail or not is_instance_valid(selected):
 		return
 	var b := selected
-	draw_rect(Rect2(16,191,300,219),Color("12213bef"))
+	draw_rect(Rect2(16,191,300,251),Color("12213bef"))
 	label(Vector2(30,217),"#%d   %s    %.2f s left" % [game.bugs.find(b)+1,modes[b.mode],b.timer],COLORS[b.mode])
 	label(Vector2(30,242),"Last   "+transition)
 	label(Vector2(30,267),"Speed %.2f m/s    Range %.2f m" % [b.velocity.length(),cam.position.distance_to(b.position)])
 	label(Vector2(30,292),"Goal   "+(str(b.goal.snappedf(0.01)) if b.is_buzzing() else "None"))
 	label(Vector2(30,317),("Seed 426" if seeded else "Random start")+"    "+("In view" if cam.is_position_in_frustum(b.position) else "Off screen"))
-	label(Vector2(30,357),"Personality, fear and fatigue",Color.LIGHT_GRAY)
-	label(Vector2(30,382),"Not simulated yet",Color.LIGHT_GRAY)
+	var motion: String = modes[b.mode]
+	var duration := b.timer
+	if b.mode == Bug.Mode.ROAM:
+		motion = Bug.Move.keys()[b.maneuver]
+		duration = b.commitment
+	elif b.mode == Bug.Mode.APPROACH:
+		duration = 0
+	var info := "%s   /   %.2f s" % [motion,duration]
+	if b.mode == Bug.Mode.APPROACH:
+		info = "Tracking ear"
+	elif b.mode == Bug.Mode.LAND:
+		info = "Braking toward wall"
+	label(Vector2(30,348),info,Color.SKY_BLUE)
+	label(Vector2(30,374),"Acceleration   %.1f m/s²" % b.acceleration.length())
+	if game.practice:
+		label(Vector2(30,403),"F6   Free flight   "+("ON" if free_flight else "OFF"),Color.SKY_BLUE)
+	label(Vector2(30,427),"Traits, fear, fatigue pending",Color.LIGHT_GRAY)
