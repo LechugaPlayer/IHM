@@ -72,7 +72,7 @@ Buy most base tools with pocket money. Reward meaningful use with an optional mo
 
 **Mosquito Magnet.** Wind up a rotating, pulsing hand with a longer reach and a small noise cost. Try outward airflow near a window. Outside visitors may follow the lure indoors instead. Let it wave at a parent. The Magnet mosquito is a separate creature attracted to the machinery.
 
-Other sketches to keep in reserve include a sock-misfiring Slipper Minigun, a noisy Interceptor helicopter, a folding Great Wall of rackets and an Emergency Blanket that might trap a mosquito inside. A slowing beam could modify the flashlight as a gadget.
+Other sketches to keep in reserve include a sock-misfiring Slipper Minigun, a noisy Interceptor helicopter and a folding Great Wall of rackets. A slowing beam could modify the flashlight as a gadget. See [playing from bed](../game-design.md#playing-from-bed) for blanket scope.
 
 ### The swatter remembers
 

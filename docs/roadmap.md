@@ -11,6 +11,8 @@ Use the [approved scope](game-design.md) as the finish line. The numbered sectio
 
 ## Future campaign checks
 
+- [ ] Test [playing from bed](game-design.md#playing-from-bed), especially forced reopening during eyelid closure, restricted attacks and the simple mannequin check.
+
 Outside the browser release checklist. See [campaign direction](game-design.md#summer-campaign-direction) for scope.
 
 - [ ] Walk through an all-grounded summer and a quiet one. Check recovery, save and resume, earnings and notebook totals.
