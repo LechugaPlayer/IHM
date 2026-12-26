@@ -65,6 +65,8 @@ In a debug build, start practice with P or a night with Enter, then press F1. Th
 | Up / Down | Select one of five traits, fear or fatigue |
 | Left / Right | Adjust the selected value by five percentage points |
 
+Each F1 tag shows the personality name above the insect number and flight state. A tilde (~) marks the closest preset by all five traits. Fear and fatigue never change the name. Press F2 to hide the side details while keeping the tags.
+
 The white vector shows 0.22 seconds of current velocity. The colored line points to the steering target, which moves during circles and zigzags. The inspector shows the remaining maneuver time during roaming. Hide the overlay to restore attraction. F5 retains the current flight setting. Both restart keys reset the global random sequence for this practice round, including hit rolls. The next ordinary round returns to a random start.
 
 The last transition is observed at tick boundaries. In practice, press F5, F8 and F10 to set up a comparison, then F8 to resume. Try Coward and Stalker after a missed swing. Presets leave fear and fatigue intact. Changes affect the selected insect's next relevant decision, without restarting its current maneuver or timer. Free flight skips normal approach decisions and flight fatigue, so leave F6 off for hunting tests.

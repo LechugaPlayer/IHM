@@ -16,6 +16,7 @@ func _initialize() -> void:
 	root.add_child(game)
 	await process_frame
 	game.set_physics_process(false)
+	seed(426)
 	game.start_night(true)
 	var camera: Camera3D = game.room.camera
 	var b: Bug = game.bugs[0]
@@ -26,9 +27,12 @@ func _initialize() -> void:
 	var panel: Node2D = game.inspector
 	panel.record()
 	panel.handle(KEY_F8)
+	check(panel.personality(b).begins_with("~"),"Random visitor shows an approximate personality")
 	panel.handle(KEY_F10)
+	check(panel.personality(b)=="Ordinary","Exact preset has no approximation marker")
 	check(b.aggression==0.5 and b.altitude==0.5,"Ordinary preset")
 	panel.handle(KEY_RIGHT)
+	check(panel.personality(b)=="~Ordinary","Editing a trait refreshes the name")
 	check(is_equal_approx(b.aggression,0.55) and panel.preset==-1,"Live adjustment while frozen")
 	panel.handle(KEY_UP)
 	for i in 25:
@@ -36,6 +40,7 @@ func _initialize() -> void:
 	check(b.fatigue==1,"Fatigue editor clamps at maximum")
 	for i in 6:
 		panel.handle(KEY_F10)
+		check(panel.personality(b)==panel.PRESETS[i],"Personality label matches preset")
 	check(b.fatigue==1 and b.altitude==0.95,"Presets preserve condition")
 	b.fatigue = 0
 	b.aggression = 0

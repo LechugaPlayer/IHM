@@ -13,6 +13,7 @@ const VALUES := [
 ]
 var field := 0
 var preset := -1
+var tags: Array[Rect2] = []
 @onready var game: Node3D = get_parent()
 var selected: Bug
 var detail := true
@@ -77,6 +78,7 @@ func handle(key: Key) -> bool:
 				preset = (preset+1)%PRESETS.size()
 				for i in 5:
 					selected.set(FIELDS[i],VALUES[preset][i]/100.0)
+				selected.set_meta(&"debug_personality",PRESETS[preset])
 			elif key == KEY_UP or key == KEY_DOWN:
 				field = posmod(field+(1 if key == KEY_DOWN else -1),FIELDS.size())
 			else:
@@ -84,6 +86,7 @@ func handle(key: Key) -> bool:
 				selected.set(FIELDS[field],clampf(value+(0.05 if key == KEY_RIGHT else -0.05),0,1))
 				if field < 5:
 					preset = -1
+					selected.remove_meta(&"debug_personality")
 		_: return false
 	queue_redraw()
 	return true
@@ -124,6 +127,25 @@ func record() -> void:
 func label(pos: Vector2, line: String, color := Color.WHITE) -> void:
 	draw_string(ThemeDB.fallback_font,pos,line,HORIZONTAL_ALIGNMENT_LEFT,-1,16,color)
 
+func personality(bug: Bug) -> String:
+	if bug.has_meta(&"debug_personality"):
+		return bug.get_meta(&"debug_personality")
+	# Only the five stable traits describe personality. Fear and fatigue vary during a hunt.
+	var traits := [bug.aggression,bug.boldness,bug.persistence,bug.rest_preference,bug.altitude]
+	var best := INF
+	var closest := 0
+	for i in VALUES.size():
+		var distance := 0.0
+		for j in traits.size():
+			var difference: float = traits[j]-VALUES[i][j]/100.0
+			distance += difference*difference
+		if distance < best:
+			best = distance
+			closest = i
+	var name_tag: String = ("" if is_zero_approx(best) else "~")+PRESETS[closest]
+	bug.set_meta(&"debug_personality",name_tag)
+	return name_tag
+
 func _draw() -> void:
 	if game.done or game.waiting:
 		return
@@ -134,6 +156,7 @@ func _draw() -> void:
 		if cam.is_position_in_frustum(trail[i-1]) and cam.is_position_in_frustum(trail[i]):
 			draw_line(cam.unproject_position(trail[i-1]),cam.unproject_position(trail[i]),Color.SKY_BLUE,2)
 	var modes := Bug.Mode.keys()
+	tags.clear()
 	for i in game.bugs.size():
 		var bug: Bug = game.bugs[i]
 		if not cam.is_position_in_frustum(bug.position):
@@ -151,9 +174,24 @@ func _draw() -> void:
 			draw_line(p,end,Color(color,0.65),1.5)
 			draw_circle(end,5,color,false,2)
 		draw_arc(p,19 if selected==bug else 12,0,TAU,32,color,2)
-		var tag := p+Vector2(17,-18)
-		draw_rect(Rect2(tag-Vector2(4,17),Vector2(137,23)),Color("12213bea"))
-		label(tag,"#%d  %s" % [i+1,modes[bug.mode]],color)
+		var box := Rect2(clampf(p.x-72,0,1136),p.y-78,144,46)
+		for attempt in tags.size()+1:
+			if box.position.y<70:
+				box.position.y = p.y+30
+			var overlaps := false
+			for other in tags:
+				if box.intersects(other):
+					overlaps = true
+					break
+			if not overlaps:
+				break
+			box.position.y += 49 if box.position.y>p.y else -49
+		tags.append(box)
+		var tag := box.position
+		draw_line(p,box.get_center(),Color(color,0.65),1.0)
+		draw_rect(box,Color("12213bef"))
+		draw_string(ThemeDB.fallback_font,tag+Vector2(0,19),personality(bug),HORIZONTAL_ALIGNMENT_CENTER,144,17,Color.WHITE)
+		draw_string(ThemeDB.fallback_font,tag+Vector2(0,39),"#%d  %s" % [i+1,modes[bug.mode]],HORIZONTAL_ALIGNMENT_CENTER,144,14,color)
 	draw_rect(Rect2(16,80,300,104),Color("12213bef"))
 	label(Vector2(30,104),"FLIGHT   /   "+("Frozen" if frozen else ("0.25x" if slow else "Live")),Color.SKY_BLUE)
 	label(Vector2(30,127),"F1 Hide    F2 Details    F3 Next")
@@ -185,7 +223,7 @@ func _draw() -> void:
 	if game.practice:
 		label(Vector2(30,403),"F6   Free flight   "+("ON" if free_flight else "OFF"),Color.SKY_BLUE)
 	draw_rect(Rect2(952,80,312,313),Color("12213bef"))
-	label(Vector2(966,106),"#%d   /   %s" % [game.bugs.find(b)+1,PRESETS[preset] if preset>=0 else "Individual"],Color.SKY_BLUE)
+	label(Vector2(966,106),"#%d   /   %s" % [game.bugs.find(b)+1,personality(b)],Color.SKY_BLUE)
 	for i in FIELDS.size():
 		var value: float = b.get(FIELDS[i])
 		var y := 137+i*27+(10 if i>=5 else 0)
