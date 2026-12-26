@@ -21,6 +21,12 @@ func _initialize() -> void:
 	var peak: float = bug.voice.volume_db
 	bug.update_wings(0.38*0.38,0,false)
 	check(absf(bug.voice.volume_db-peak+6.02)<0.01,"Half amplitude at 38 cm")
+	check(is_equal_approx(peak,-5.0+bug.wing_trim_db),"Close pass gains 2 dB")
+	for distance in [0.6,0.8,1.5,3.0]:
+		bug.update_wings(distance*distance,0,false)
+		var baseline: float = -7.0+bug.wing_trim_db+linear_to_db(1.0/(1.0+distance*distance/(0.38*0.38)))
+		var boost: float = bug.voice.volume_db-baseline
+		check((boost>0 and boost<2) if distance<0.8 else absf(boost)<0.001,"Close boost at %.1f m" % distance)
 	bug.update_wings(2.25,10,false)
 	check(bug.voice.volume_db < peak-24,"Quiet at sleep boundary")
 	check(is_equal_approx(bug.voice.pitch_scale,bug.pitch*1.06),"Pitch cap")
