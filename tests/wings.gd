@@ -19,9 +19,15 @@ func _initialize() -> void:
 	check(bug.pitch >= 0.94 and bug.pitch <= 1.06 and absf(bug.wing_trim_db)<=1.5,"Individual pitch and gain")
 	bug.update_wings(0,0,false)
 	var peak: float = bug.voice.volume_db
-	bug.update_wings(0.38*0.38,0,false)
-	check(absf(bug.voice.volume_db-peak+6.02)<0.01,"Half amplitude at 38 cm")
-	check(is_equal_approx(peak,-3.0+bug.wing_trim_db),"Close pass gains 4 dB")
+	check(is_equal_approx(peak,-1.0+bug.wing_trim_db),"Closest pass gains 6 dB")
+	for distance in [0.3,0.35,0.4]:
+		bug.update_wings(distance*distance,0,false)
+		var base: float = -7.0+bug.wing_trim_db+linear_to_db(1.0/(1.0+distance*distance/(0.38*0.38)))
+		var extra: float = bug.voice.volume_db-base-4.0
+		if distance == 0.35:
+			check(extra>0 and extra<2,"Inner taper")
+		else:
+			check(absf(extra-(2.0 if distance==0.3 else 0.0))<0.001,"Inner boost boundary")
 	for distance in [0.6,0.8,1.5,3.0]:
 		bug.update_wings(distance*distance,0,false)
 		var baseline: float = -7.0+bug.wing_trim_db+linear_to_db(1.0/(1.0+distance*distance/(0.38*0.38)))
