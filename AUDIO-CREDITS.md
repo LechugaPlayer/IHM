@@ -44,7 +44,7 @@ Run source-assets/generators/wings.py with the Python bundled with Blender 5.0 a
 
 ## Bedroom ambience candidates (2026-12-26)
 
-[Open the listening page](docs/ambience.html) locally in a browser. Each Freesound page below listed [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) on review. These are online references only. No audio was downloaded, edited or shipped. The source links also lead to the original downloads. Freesound requires sign-in for originals.
+[Open the listening page](docs/ambience.html) locally in a browser. Each Freesound page below listed [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) on review. Some candidates have been downloaded locally for review. None of these ambience recordings ship in the game. The source links also lead to the original downloads. Freesound requires sign-in for originals.
 
 | Intended cue | Original recording | Creator | Duration | License |
 |---|---|---|---:|---|
@@ -67,3 +67,10 @@ Run source-assets/generators/wings.py with the Python bundled with Blender 5.0 a
 | Street / Distant bark B | [Dog barking in the distance](https://freesound.org/people/SpinOpel/sounds/843416/) | SpinOpel | 0:01 | CC0 |
 
 Before importing a selection, audition the complete excerpt for music, identifiable speech and stray cues. The TV uploader describes the underlying material as public domain. Confirm the selected excerpt before shipping. Record the local filename, edits and final use here on import. Only shipped assets belong in the suggested release credits.
+
+## Local ambience sources and distribution restrictions
+
+- **Do not commit the Soundque MP3.** [Car Passing Sound | Soundque Field Recording](https://pixabay.com/sound-effects/city-car-passing-sound-soundque-field-recording-442774/) by Soundque, ID 442774, is covered by the [Pixabay Content License, section 5](https://pixabay.com/service/terms/). It is not CC0. Commercial use in a creative game mix is allowed. Do not redistribute the standalone recording, including in the public repository, a sample pack or a downloadable sound preview. Trimming or filtering alone does not remove this restriction. Keep the original private and review the packaging before release.
+- [Dog Tripple Bark](https://freesound.org/people/crazymonke9/sounds/418108/) by crazymonke9, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). If used, include creator, source, license and changes in release credits.
+- [Car engine outside start](https://freesound.org/people/GiocoSound/sounds/401558/) by GiocoSound, CC0. This is separate from Soundque's passing car.
+- Rural-Night-Crickets.wav is a private listening excerpt of the supplied eight-hour Night Ambience in Rural Countryside video, 05:00 to 07:00, with 50 ms edge fades. Source URL, creator and redistribution rights remain unverified. Keep it out of Git and release builds pending clearance.
