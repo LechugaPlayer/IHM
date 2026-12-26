@@ -112,10 +112,7 @@ func record() -> void:
 		if previous >= 0:
 			transition = "%s to %s" % [Bug.Mode.keys()[previous],Bug.Mode.keys()[selected.mode]]
 			if selected.mode == Bug.Mode.FLEE:
-				match previous:
-					Bug.Mode.STUN: transition = "STUN to FLEE"
-					Bug.Mode.REST: transition = "Disturbed at rest"
-					_: transition = "Nearby swing"
+				transition = selected.trigger
 			elif selected.mode == Bug.Mode.STUN:
 				transition = "Survived contact"
 		previous = selected.mode
@@ -215,13 +212,16 @@ func _draw() -> void:
 		duration = 0
 	var info := "%s   /   %.2f s" % [motion,duration]
 	if b.mode == Bug.Mode.APPROACH:
-		info = "Tracking ear"
+		info = "Bait hover  %.2f s" % b.hesitation if b.hesitation>0 else "Approaching"
 	elif b.mode == Bug.Mode.LAND:
 		info = "Braking toward wall"
+	if b.reaction>0:
+		info = "%s   %.2f s" % [b.trigger,b.reaction]
 	label(Vector2(30,348),info,Color.SKY_BLUE)
 	label(Vector2(30,374),"Acceleration   %.1f m/s²" % b.acceleration.length())
 	if game.practice:
 		label(Vector2(30,403),"F6   Free flight   "+("ON" if free_flight else "OFF"),Color.SKY_BLUE)
+	label(Vector2(30,427),"Still %.1f s   %s" % [game.still_time,"Bait ready" if game.still_time>=2 and not b.free_flight and b.fear<0.2 else ""])
 	draw_rect(Rect2(952,80,312,313),Color("12213bef"))
 	label(Vector2(966,106),"#%d   /   %s" % [game.bugs.find(b)+1,personality(b)],Color.SKY_BLUE)
 	for i in FIELDS.size():

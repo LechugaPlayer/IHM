@@ -191,8 +191,15 @@ func _initialize() -> void:
 	for i in 180:
 		g._physics_process(1.0/60)
 	check(insect.mode!=insect.Mode.STUN and insect.position.y>0.2 and g.burst==0,"stunned insect recovers and shake ends")
+	insect.roam()
+	insect.velocity = Vector3.ZERO
 	insect.position = camera.to_global(Vector3(0,0.65,-1.2))
 	g.sweep_contact(0.55,-0.36)
+	check(insect.reaction>0 and insect.mode!=insect.Mode.FLEE,"near miss gives a reaction window")
+	for i in 32:
+		insect.fly(1.0/60,camera,true)
+		if insect.mode==insect.Mode.FLEE:
+			break
 	check(insect.mode==insect.Mode.FLEE,"near miss triggers escape")
 	insect.mode = insect.Mode.LAND
 	insect.goal = Vector3(5.72,1.6,1.2)

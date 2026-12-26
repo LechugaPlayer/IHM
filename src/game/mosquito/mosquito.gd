@@ -28,6 +28,10 @@ var rest_preference := randf()
 var altitude := randf()
 var fear := 0.0
 var fatigue := 0.0
+var reaction := 0.0
+var threat := Vector3.ZERO
+var trigger := ""
+var hesitation := 0.0
 
 func setup(sample: AudioStreamWAV, delay: float) -> void:
 	add_child(model)
@@ -42,6 +46,7 @@ func setup(sample: AudioStreamWAV, delay: float) -> void:
 	timer = delay * lerpf(1.6,0.65,aggression)
 
 func roam() -> void:
+	hesitation = 0
 	mode = Mode.ROAM
 	timer = randf_range(1.2,2.7) * lerpf(2.2,0.55,aggression)
 	commitment = 0.0
@@ -75,7 +80,20 @@ func take_off() -> void:
 	velocity = Vector3.LEFT*2.6 if position.x > 5.6 else Vector3.FORWARD*2.6
 	rotation = Vector3.ZERO
 
+func alert(source: Vector3, cause: String) -> void:
+	if reaction > 0 or mode == Mode.STUN or mode == Mode.FLEE:
+		return
+	threat = source
+	trigger = cause
+	reaction = 0.14+0.1*boldness+0.16*fatigue-0.06*fear
+	if mode == Mode.REST:
+		reaction += 0.08
+
 func flee(eye: Vector3) -> void:
+	reaction = 0
+	hesitation = 0
+	if mode == Mode.STUN:
+		trigger = "Stun ended"
 	if mode != Mode.STUN:
 		fear = minf(1.0,fear+0.35)
 	fatigue = minf(1.0,fatigue+0.16)
@@ -91,6 +109,8 @@ func flee(eye: Vector3) -> void:
 		goal = position.move_toward(Vector3(0,2,0),2.4)
 
 func stun(direction: Vector3) -> void:
+	reaction = 0
+	hesitation = 0
 	fear = minf(1.0,fear+0.8)
 	rotation = Vector3.ZERO
 	mode = Mode.STUN
@@ -102,6 +122,7 @@ func is_buzzing() -> bool:
 	return mode != Mode.STUN and mode != Mode.REST
 
 func seek_wall() -> void:
+	hesitation = 0
 	mode = Mode.LAND
 	timer = 6.5
 	var height := clampf(lerpf(0.85,2.85,altitude)+randf_range(-0.22,0.22),0.65,3.05)
@@ -116,12 +137,29 @@ func seek_wall() -> void:
 	else:
 		goal = Vector3(randf_range(-4.6,4.6),height,HIGH.z)
 
-func fly(dt: float, camera: Camera3D, quiet: bool) -> void:
+func fly(dt: float, camera: Camera3D, quiet: bool, movement := Vector3.ZERO, still_time := 0.0) -> void:
 	var eye := camera.position
 	var right := camera.basis.x
 	timer -= dt
 	phase += dt
 	var old_velocity := velocity
+	if reaction > 0:
+		reaction -= dt
+		if reaction <= 0:
+			flee(threat)
+	elif not free_flight and mode != Mode.PASS and mode != Mode.FLEE and mode != Mode.STUN:
+		var offset := position-eye
+		var distance_sq := offset.length_squared()
+		var rushing := movement.dot(offset)>0 and movement.length_squared()>9
+		var radius := lerpf(2.45,1.7,boldness) if mode==Mode.REST else lerpf(1.6,0.95,boldness)
+		if rushing and distance_sq < radius*radius:
+			alert(eye,"Fast approach")
+		elif mode == Mode.REST:
+			var close := lerpf(0.85,0.48,boldness)+0.12*fear-0.18*fatigue
+			if distance_sq < close*close:
+				alert(eye,"Too close")
+		elif mode == Mode.ROAM and still_time>2 and fear<0.2:
+			timer -= dt*minf(2.0,(still_time-2)*0.8)
 	if mode != Mode.FLEE and mode != Mode.STUN:
 		fear = maxf(0,fear-dt*0.08)
 	if mode == Mode.REST:
@@ -135,7 +173,7 @@ func fly(dt: float, camera: Camera3D, quiet: bool) -> void:
 		fatigue = minf(1,fatigue+dt*effort)
 		if fatigue >= 0.75 and (mode == Mode.ROAM or mode == Mode.APPROACH):
 			seek_wall()
-	if timer <= 0:
+	if timer <= 0 and reaction <= 0:
 		match mode:
 			Mode.ROAM:
 				if free_flight:
@@ -185,9 +223,25 @@ func fly(dt: float, camera: Camera3D, quiet: bool) -> void:
 				Move.GLIDE: speed = 1.55
 				Move.DIVE, Move.ASCEND: speed = 1.75
 		Mode.APPROACH:
-			goal = (eye + right*side*lerpf(0.72,0.3,boldness)).clamp(LOW,HIGH)
-			speed = 2.05
-			if position.distance_to(goal)<0.42:
+			var begin_pass := false
+			if hesitation > 0:
+				hesitation = maxf(0,hesitation-dt)
+				begin_pass = hesitation == 0
+				speed = minf(0.6,position.distance_to(goal)*4)
+				steering = 18
+			else:
+				var baited := still_time>=2 and fear<0.2
+				goal = eye + right*side*lerpf(0.72,0.3,boldness)
+				if baited:
+					goal -= camera.basis.z*0.7
+				goal = goal.clamp(LOW,HIGH)
+				speed = 2.05
+				if baited and position.distance_to(goal)<0.2:
+					hesitation = 0.36
+					timer = maxf(timer,hesitation+2*dt)
+				elif not baited and position.distance_to(goal)<0.42:
+					begin_pass = true
+			if begin_pass:
 				mode = Mode.PASS
 				goal = (eye - right*side*1.4 - camera.basis.z*0.68).clamp(LOW,HIGH)
 				timer = 0.78
@@ -208,9 +262,6 @@ func fly(dt: float, camera: Camera3D, quiet: bool) -> void:
 				# Local up points away from the wall, nose points up.
 				basis = Basis(Vector3.FORWARD,Vector3.LEFT,Vector3.UP) if goal.x == HIGH.x else Basis(Vector3.RIGHT,Vector3.FORWARD,Vector3.UP)
 				model.rotation = Vector3.ZERO
-		Mode.REST:
-			if position.distance_to(eye)<lerpf(1.08,0.58,boldness)+0.18*fear-0.25*fatigue:
-				flee(eye)
 		Mode.STUN:
 			velocity.y -= 11*dt
 
@@ -247,6 +298,8 @@ func fly(dt: float, camera: Camera3D, quiet: bool) -> void:
 	var pace := velocity.length()
 	flap_phase += dt*(75+pace*7)
 	var flap := sin(flap_phase)*0.8 if flying else 0.0
+	if mode == Mode.REST and reaction>0:
+		flap = 0.22+0.14*sin(phase*55)
 	left.rotation.z = -flap
 	right_wing.rotation.z = flap
 	if flying:

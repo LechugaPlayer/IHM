@@ -62,6 +62,7 @@ var grounded := false
 const FINAL_CHECK := 5.0
 var muted := false
 var inspector: Node2D
+var still_time := 0.0
 
 func _ready() -> void:
 	add_child(room)
@@ -80,6 +81,7 @@ func spawn_bug(pos: Vector3, delay: float) -> void:
 	bugs.append(bug)
 
 func start_night(single := false) -> void:
+	still_time = 0
 	if inspector:
 		inspector.reset()
 	if practice or single:
@@ -283,7 +285,8 @@ func sweep_contact(from: float, to: float) -> void:
 		for bug in bugs:
 			var p := room.camera.to_local(bug.position)
 			if p.z < 0 and p.length()<REACH[weapon]+0.55 and Vector2(p.x,p.y).length()<1.3:
-				bug.flee(room.camera.position)
+				var depth := minf(-p.z,REACH[weapon])
+				bug.alert(room.camera.to_global(Vector3(0,0,-depth)),"Missed swing")
 		say("Missed!")
 
 func position_eyes() -> void:
@@ -467,8 +470,14 @@ func _physics_process(dt: float) -> void:
 	if inspector and inspector.visible and not inspector.advance():
 		return
 	notice -= dt
+	var previous_position := room.kid.position
 	if not sleeping:
 		move_kid(dt)
+	var movement := (room.kid.position-previous_position)/dt
+	if sleeping or movement.length_squared()>0.001 or swing>0 or charging:
+		still_time = 0
+	else:
+		still_time += dt
 	room.door_light.visible = warning > 0 or final_check()
 	swats.approach(remaining if final_check() else warning,muted)
 	if fan_on:
@@ -476,7 +485,7 @@ func _physics_process(dt: float) -> void:
 	position_eyes()
 	burst = maxf(0,burst-dt)
 	for bug in bugs:
-		bug.fly(dt,room.camera,muted)
+		bug.fly(dt,room.camera,muted,movement,still_time)
 		if fan_on:
 			bug.voice.volume_db -= 6
 	pick()

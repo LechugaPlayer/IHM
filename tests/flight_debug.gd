@@ -67,10 +67,10 @@ func _initialize() -> void:
 		game._physics_process(1.0/60)
 	check(panel.selected == game.bugs[0])
 	press(game,KEY_F7)
-	var timer: float = panel.selected.timer
+	var phase: float = panel.selected.phase
 	for i in 4:
 		game._physics_process(1.0/60)
-	check(is_equal_approx(panel.selected.timer,timer-1.0/60))
+	check(is_equal_approx(panel.selected.phase,phase+1.0/60))
 	game.swats.stop_all()
 	game.bugs[0].voice.stop()
 	await create_timer(0.35).timeout

@@ -24,6 +24,12 @@ The parent check plays approaching footsteps and a door cue from the hallway. M 
 
 During overlapping visits the HUD and footsteps follow the earlier inspection. Excess buzzing resets quiet progress immediately, even during the initial grace period or while pretending. The grace period starts only on getting into bed.
 
+## Hunting
+
+- Stay still while awake for two seconds to bait a visitor. Looking around is fine. Moving, swinging, charging or trying to sleep resets the wait. A calm mosquito (fear below 0.2) finishes roaming sooner and aims in front of an ear. When it reaches that point it hesitates for 0.36 seconds before passing. Turning to aim leaves the hover target in place.
+- Hold Shift to crawl within clap range of a resting insect. Moving toward it faster than 3 m/s can alert it from 1.7–2.45 m away. Even a crawling child can get too close. Watch for a silent wing twitch before takeoff. Fast approaches can also startle roaming, approaching and landing insects at shorter distances.
+- A nearby miss alerts the mosquito when the swing resolves. It remembers the disturbance position and reacts after a short delay. Fear shortens the delay, while boldness, fatigue and resting extend it. A direct hit still resolves during the warning. Misses cannot interrupt a stun or restart an escape.
+
 ## Mosquito personality
 
 Each mosquito rolls five stable traits at spawn. Aggression shortens the wait before an undisturbed approach. Boldness brings ear passes closer and lets the child get nearer at rest. Persistence shortens the wait after a scare and allows retries at higher fear. Rest preference sets the base rest to 2–6 seconds. Altitude biases the landing height on either wall.
