@@ -22,6 +22,10 @@ Godot 4.8 stable standard (6b1d9928d, MIT). No additional libraries or plugins s
 
 Use existing Python 3.14 and FFmpeg 8.1.2 for offline editing and Godot for playback. This keeps source preparation repeatable without a runtime plugin or subscription. FFmpeg is an external build tool and is not shipped. Its installed build license is recorded by ffmpeg -L. Preserve the original files and provenance in AUDIO-CREDITS.md.
 
+## Summer campaign rationale
+
+The [campaign constraints](game-design.md#summer-campaign-direction) keep failure funny. Lower earnings already slow purchases, so stacking confiscation, forced retries or lost upgrades would punish the same failure twice. A surprise check can also clear suspicion and drive mosquitoes away, giving a struggling player an opening. Separate support items from weapons so revealing a target never requires putting away the tool needed to hit it.
+
 ## Browser scope
 
 Aim for a short, funny itch.io session that runs in a desktop browser. Keep the [release scope](game-design.md) small so players can start quickly and the team can test the whole loop. Windows launchers support local development. A successful native run does not verify web delivery. Keep speculative variants out of release planning until an explicit decision changes scope.

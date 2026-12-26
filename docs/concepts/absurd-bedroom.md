@@ -25,10 +25,12 @@ Behavioral, physical and abnormal are design categories only. First ask whether 
 | Drama Queen | A near miss can trigger a theatrical fall before contact. It folds its legs and checks whether danger has passed. | Watch for a twitch in the flashlight beam, spray it, vacuum it or finish with hands or slipper while it unfolds. | One eye peeks open. Never fake a confirmed kill or reuse its effects. |
 | Mimic | Hovers to project a repeating buzz from a nearby surface. Its abdomen inflates while projecting. | Follow real movement with light or flour, interrupt hovering with wind or clap while it concentrates. | Sometimes gets the pitch wrong. Never imitate footsteps, doors or critical warnings. Drop this idea if players stop trusting audio. |
 | Photophobic | Runs along the edge of a beam and shelters in shadows, including the child's own. | Herd it with a flashlight, narrow its options with room lighting, then intercept with hands, swatter or pillow. | Shields its eyes and may hide under a Fatso. Light alone cannot kill it. |
-| Magnet | Antennae turn toward powered appliances. It circles active equipment in short bursts. | Lure with a placed flashlight, intercept near the fan with hands or position the electric grid across its orbit. | Tiny static sparks and a cartoon skeletal flash on a zap. Attraction never guarantees contact. |
+| Magnet | Antennae turn toward powered appliances. It circles active equipment in short bursts. | Lead it with the clip-on beam, intercept near the fan with hands or position the electric grid across its orbit. | Tiny static sparks and a cartoon skeletal flash on a zap. Attraction never guarantees contact. |
 | Conductor | Hovers behind a group, waving its legs and coordinating nearby approaches with rhythmic buzzing. | Scatter the group with wind, suction or a pillow. Interrupt the stationary leader with hands or a thrown slipper. | Keeps conducting when alone. Cannot spawn insects or exceed simultaneous harassment limits. |
 
 ### Household arsenal
+
+Weapons occupy the active slot. The Decoy is placed and operates independently. A clip-on flashlight follows the view and toggles independently. Flour is a limited secondary handful. Neither replaces the active weapon. The fan, curtains, window and room lights belong to the bedroom.
 
 Execution, detection, control, preparation and capture can overlap. Keep every outcome readable from the gameplay camera.
 
@@ -39,11 +41,38 @@ Execution, detection, control, preparation and capture can overlap. Keep every o
 | Electric racket | Strike, hold a charged barrier or attract a Magnet. Hum and loud discharges risk parental attention. A wet grid stays off until dry. | Charred remains, brief smoke and a hair-raising zap. A wet grid gives a pathetic click. |
 | Slipper | Swing close or throw along a physical arc. A miss hits furniture loudly and requires retrieval. Both slippers can be misplaced. | Tumbles, leaves a dusty sole print and may land upright on a wardrobe. Keep throws recoverable. |
 | Pillow | Cover a corner, crush against a surface or push airborne insects away. Slow, blocks the view and can scatter the intended targets. | Take it from the bed. It compresses, sheds feathers, traps powder and stays where thrown. Leave sleep rules unchanged. |
-| Flashlight | Inspect with a narrow beam, sweep with a wide one or lay it down as a lure. Beam direction matters under proposed light suspicion. A poor sweep can chase prey into cover. | Dust catches the beam. A mosquito on the lens casts a gigantic shadow. |
+| Flashlight | Inspect with a narrow beam, sweep with a wide one or guide a Magnet with the beam. Beam direction matters under proposed light suspicion. A poor sweep can chase prey into cover. | Dust catches the beam. A mosquito on the lens casts a gigantic shadow. |
 | Flour bag | A limited cartoon powder cloud outlines insects and slows their flight. A bad toss obscures sight, leaves tracks and may prompt a telegraphed sneeze. | White trails, dusty handprints and tiny insects shaking themselves clean. Exclude combustion. |
 | Water spray | Choose a broad mist or a narrow stream. Droplets reveal the Ghost and force heavy insects down. Limited capacity, washes off powder and disables wet electrical gear. | Beads cling to legs and mesh. Trails run down the mirror. Insects shake before takeoff. |
 | Handheld vacuum | Pull insects close, capture them or clean up debris. Requires sustained aim, both hands and substantial noise. Captives stop disturbing sleep. Opening the container can release survivors. | Transparent chamber full of angry prisoners. Fatso briefly plugs the nozzle. Drama Queen keeps playing dead inside. |
 | Hair dryer | Steer flight, dislodge wall sitters, clear dust or dry wet targets. Loud and liable to undo a successful grounding. | Pajamas flutter, loose papers lift and Fatso rolls along the floor. Check whether portability adds enough over the fan. |
+
+### Mastery experiments
+
+Buy most base tools with pocket money. Reward meaningful use with an optional modification and keep the original selectable. Count kills for direct weapons, captures for the net and sustained diversions for the Decoy. Count a diversion once per insect per night. Set thresholds only after measuring ordinary campaign use. Avoid grinding. The counter matrix below covers the original tools, including support items. Net and Decoy ratings await playtests.
+
+| Base | Optional modification | What changes |
+|---|---|---|
+| Hands | Thousand-Hand Technique | Rapid claps leave absurd afterimages. |
+| Swatter | Executioner 3000 | Taped heads hit a group but the windup blows prey away. Each mesh collects remains. |
+| Electric racket | Chain Reaction | A noisy discharge jumps to a nearby insect. |
+| Slipper | Returning Slipper | Hit on either leg of the arc. Face the catch or take a noisy slipper to the forehead. |
+| Pillow | Pillow of Mass Destruction | Charge a feather shockwave that scatters the room. |
+| Butterfly Net | Mosquito Tennis Cannon | Launch a captive at another mosquito or through the window. |
+| Decoy | Mosquito Magnet | A waving mechanical hand draws a crowd, sometimes from outside. |
+| Water spray | Monsoon Mode | Make localized rain to ground a group. |
+| Vacuum | Portable Black Hole | Pull in slippers and pillows with the prey. Reverse to clear a clog. |
+| Hair dryer | Forbidden Setting | A gale dislodges insects and sends debris everywhere. |
+
+**Butterfly Net.** Trade slow recovery for a broad, quiet timed catch. Try three live captives. Release them outside, shake them loose or crush them against a surface. A full swing risks escape. A Ghost dents the fabric and a Fatso stretches it. Captures quiet the room without awarding a kill.
+
+**Mosquito Tennis Cannon.** Charge and release one captive. A collision can kill both insects. A miss lets the projectile recover. Keep Fatso recoil, Drunk wobble and Magnet attraction to powered objects where practical. Count each victim once and track mosquito-on-mosquito kills separately.
+
+**Decoy.** Set a stuffed glove and warm bottle on a surface, reactivate it manually and move it to set ambushes. Keep its pull short and weaker than a still child. Poor placement gathers trouble beside the pillow.
+
+**Mosquito Magnet.** Wind up a rotating, pulsing hand with a longer reach and a small noise cost. Try outward airflow near a window. Outside visitors may follow the lure indoors instead. Let it wave at a parent. The Magnet mosquito is a separate creature attracted to the machinery.
+
+Other sketches to keep in reserve include a sock-misfiring Slipper Minigun, a noisy Interceptor helicopter, a folding Great Wall of rackets and an Emergency Blanket that might trap a mosquito inside. A slowing beam could modify the flashlight as a gadget.
 
 ### The swatter remembers
 
@@ -83,7 +112,7 @@ S = strong counter, U = useful, C = situational, - = little benefit. These are h
 | Flour with fan, flashlight or vacuum | Spread the cloud at the cost of visibility, reveal trails within a beam or clear the air while catching insects. |
 | Flour with water or pillow | Water clears suspended powder and leaves paste. A dusty pillow releases a second cloud on impact. |
 | Water with swatter or dryer | Ground the target for a clean strike. Drying it too soon gives it another chance to fly. |
-| Flashlight with slipper or Magnet | Mark a distant perch for a throw or place a lure and wait with hands ready. |
+| Flashlight with slipper or Magnet | Mark a distant perch for a throw or lure a Magnet while keeping hands ready. |
 | Fan with dryer or vacuum | Competing air currents redirect insects and change which ones enter suction range. |
 | Dryer with swatter | Blow old remains off the mesh and across the bedroom. |
 

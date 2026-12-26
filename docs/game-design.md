@@ -42,6 +42,18 @@ For example, if an experiment guarantees a lethal resting hit while the core loo
 
 Use the [browser checklist](roadmap.md#browser-release) to decide when to stop. Browser play is a target awaiting verification. If the ordinary night is fun, ship that. No extra species, equipment, locations or progression systems are required.
 
+## Summer campaign direction
+
+**Approved design constraints for a future campaign.** Keep the first browser release small. These decisions guide expansion and do not change the [playable rules](design/core-loop.md).
+
+- **Summer ends for everyone.** Keep a full playthrough under five hours. Advance after every night, even if the child gets grounded every time. Save progress between browser sessions.
+- **Grounding costs money and trust only.** Earn less that night. Lower trust reduces the suspicion threshold and can prompt an occasional uninvited check with enough warning to reach bed. When that check confirms the child appears asleep, reset immediate suspicion to zero. Trust recovers separately.
+- **The door opens and the evidence disappears.** Every free mosquito capable of flight heads for the ceiling whenever the bedroom door opens. An open window works both ways. Visitors can leave and return.
+- **Keep a summer notebook.** Record hours slept, awakenings, groundings and weapon records. Time equipped and kills can crown different favorites.
+- **Make equipment ridiculous.** Favor purchased gear and mostly permanent improvements. Keep the flashlight and flour outside the weapon slot. Explore the Butterfly Net becoming the Mosquito Tennis Cannon and the Decoy becoming the Mosquito Magnet.
+
+See [campaign and night interactions](design/summer.md) for proposed mechanics and [equipment and mastery](concepts/absurd-bedroom.md#mastery-experiments) for the arsenal. Multiple endings are optional polish. Endless mode is deferred.
+
 ## What could change
 
 Read only the relevant topic. These ideas can be dropped without delaying release.
@@ -50,7 +62,7 @@ Read only the relevant topic. These ideas can be dropped without delaying releas
 |---|---|---|
 | [Mosquito behavior](design/mosquitoes.md) | Proposed | Can a player bait an approach and earn time to sleep? |
 | [Kill feedback](design/game-feel.md) | Proposed | Can a player tell a kill from a stun without text? |
-| Suspicion | Proposed | Would parents reacting to light and noise differently while watching TV or asleep improve the choice of weapon? The prototype uses noise. |
+| [Campaign tuning](design/summer.md) | Proposed | Can variable visitors, weather and parental checks change the hunt without making a losing streak harder to escape? |
 | [The absurd bedroom](concepts/absurd-bedroom.md) | Experimental | Would a dirty swatter or one unusual mosquito make the same bedroom funnier? |
 
 Proposed means a possible change to evaluate. Experimental means a speculative idea worth testing only if we choose to pursue it. Neither is an implementation request. Record accepted changes and their rationale in [decisions](decisions.md). Move verified behavior into the current rules and remove superseded proposals.

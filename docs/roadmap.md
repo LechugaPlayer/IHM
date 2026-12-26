@@ -9,6 +9,14 @@ Use the [approved scope](game-design.md) as the finish line. The numbered sectio
 - [ ] Complete a normal night, reach the notebook and start another night without reloading. Check practice and a failed night too.
 - [ ] Have a new player find a mosquito, explain a hit or miss and get back to bed without coaching. Ask whether they want another round. Fix the biggest obstacle before adding content.
 
+## Future campaign checks
+
+Outside the browser release checklist. See [campaign direction](game-design.md#summer-campaign-direction) for scope.
+
+- [ ] Walk through an all-grounded summer and a quiet one. Check recovery, save and resume, earnings and notebook totals.
+- [ ] Test a low-trust visit near an ordinary inspection. Check warning time, the ceiling retreat and suspicion after a successful deception.
+- [ ] Track one returning window visitor through capture and release. Check identity, rewards and weapon credit.
+
 ## Prototype history
 
 ## 1. Runnable room
