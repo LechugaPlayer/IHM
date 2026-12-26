@@ -31,3 +31,13 @@ Rebuild with Python and FFmpeg using source-assets/generators/audio.py. Output i
 
 Add a row for each future external sound, with creator, original URL, license, download source and edits. Keep paid, trial and unclear-license material out of the release.
 
+## Enhanced wing candidates (local review only, 2026-12-26)
+
+These six loops are separate from the CC0 assets above. The game still plays allistersandwich's wings.wav. The uploader name and license of each preview remain unverified. Check each original page and record its creator, license and required attribution before distributing any derivative.
+
+| Review loops | Freesound source | User-downloaded mono MP3 preview | License |
+|---|---|---|---|
+| A1, A2, A3 Enhanced | [662969](https://freesound.org/s/662969/) | [662969_4287394-lq.mp3](https://cdn.freesound.org/previews/662/662969_4287394-lq.mp3) | Unverified |
+| B1, B2, B3 Enhanced | [662970](https://freesound.org/s/662970/) | [662970_4287394-lq.mp3](https://cdn.freesound.org/previews/662/662970_4287394-lq.mp3) | Unverified |
+
+Each Enhanced edit isolates moving harmonics, synthesizes additional overtones from the fundamental, crossfades 380 ms at the loop boundary and matches loudness to -25 LUFS. The edits were reviewed locally as 44.1 kHz mono WAVs. No preview audio or derivatives are bundled in this branch.

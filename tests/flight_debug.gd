@@ -25,6 +25,18 @@ func _initialize() -> void:
 	press(game,KEY_F3)
 	press(game,KEY_F3)
 	check(panel.selected == game.bugs[1])
+	var cap: float = game.bugs[0].voice.max_db
+	var nearby: int = game.nearby_buzzers()
+	press(game,KEY_J)
+	check(game.bugs[0].voice.max_db == -80 and game.bugs[1].voice.max_db == cap)
+	check(game.nearby_buzzers() == nearby)
+	press(game,KEY_K)
+	check(game.bugs[0].voice.max_db == cap and game.bugs[1].voice.max_db == -80)
+	panel.selected.position = game.room.camera.position-game.room.camera.basis.x*0.12
+	panel.record()
+	check(is_equal_approx(panel.closest,0.12) and panel.closest_side == "left")
+	press(game,KEY_L)
+	check(panel.closest == INF)
 	press(game,KEY_F8)
 	var before: float = game.remaining
 	game._physics_process(1.0/60)
@@ -34,6 +46,7 @@ func _initialize() -> void:
 	game._physics_process(1.0/60)
 	check(is_equal_approx(game.remaining,before-1.0/60))
 	press(game,KEY_F1)
+	check(game.bugs[1].voice.max_db == cap)
 	check(not panel.visible and not panel.frozen)
 	game.start_night(true)
 	press(game,KEY_F1)

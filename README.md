@@ -63,9 +63,13 @@ In a debug build, start practice with P or a night with Enter, then press F1. Th
 | F7 | Toggle quarter-speed simulation |
 | F8 | Freeze or resume simulation. Camera look and audio remain live |
 | F9 | Advance one physics tick while frozen |
+| J / K | Solo / mute the selected wings. Press the same key again to clear |
+| L | Reset the closest flying distance for this selection |
 | F10 | Cycle six presets for the selected mosquito with details visible |
 | Up / Down | Select one of five traits, fear or fatigue |
 | Left / Right | Adjust the selected value by five percentage points |
+
+The WINGS panel shows camera distance, closest flying distance and side since selection, sample, pitch, capped level in dB and active wing players. Distance is measured from the listener center. The level is a player setting, not a measured output level. F3 moves the listening mode to the next insect. F1 or a round reset clears it. Solo and mute leave sleep checks unchanged.
 
 Each F1 tag shows the personality name above the insect number and flight state. A tilde (~) marks the closest preset by all five traits. Fear and fatigue never change the name. Press F2 to hide the side details while keeping the tags.
 

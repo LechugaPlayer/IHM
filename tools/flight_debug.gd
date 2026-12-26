@@ -28,6 +28,22 @@ var free_flight := false
 var previous := -1
 var transition := "Observing"
 
+enum Listen { ALL, SOLO, MUTE }
+var listen := Listen.ALL
+var closest := INF
+var closest_side := ""
+
+func apply_listen() -> void:
+	for bug in game.bugs:
+		var suppress: bool = (listen == Listen.SOLO and bug != selected) or (listen == Listen.MUTE and bug == selected)
+		var voice: AudioStreamPlayer3D = bug.voice
+		if suppress and not voice.has_meta(&"debug_cap"):
+			voice.set_meta(&"debug_cap",voice.max_db)
+			voice.max_db = -80
+		elif not suppress and voice.has_meta(&"debug_cap"):
+			voice.max_db = voice.get_meta(&"debug_cap")
+			voice.remove_meta(&"debug_cap")
+
 func reset(new_round := true) -> void:
 	free_flight = false
 	if game.practice and game.bugs.size():
@@ -42,7 +58,11 @@ func reset(new_round := true) -> void:
 	queue_redraw()
 
 func select_bug(bug: Bug) -> void:
+	if bug == null:
+		listen = Listen.ALL
 	selected = bug
+	closest = INF
+	apply_listen()
 	preset = -1
 	previous = -1
 	transition = "Observing"
@@ -50,6 +70,12 @@ func select_bug(bug: Bug) -> void:
 
 func handle(key: Key) -> bool:
 	match key:
+		KEY_J, KEY_K:
+			if is_instance_valid(selected):
+				var target := Listen.SOLO if key == KEY_J else Listen.MUTE
+				listen = Listen.ALL if listen == target else target
+				apply_listen()
+		KEY_L: closest = INF
 		KEY_F2: detail = not detail
 		KEY_F3:
 			if game.bugs.size():
@@ -108,6 +134,16 @@ func record() -> void:
 		return
 	if not is_instance_valid(selected) or not game.bugs.has(selected):
 		select_bug(game.bugs[0])
+	if listen != Listen.ALL:
+		apply_listen()
+	if selected.is_buzzing():
+		var cam: Camera3D = game.room.camera
+		var offset := selected.position-cam.position
+		var distance := offset.length()
+		if distance < closest:
+			closest = distance
+			var side := offset.dot(cam.basis.x)
+			closest_side = "center" if absf(side)<0.01 else ("left" if side<0 else "right")
 	if previous != selected.mode:
 		if previous >= 0:
 			transition = "%s to %s" % [Bug.Mode.keys()[previous],Bug.Mode.keys()[selected.mode]]
@@ -237,6 +273,18 @@ func _draw() -> void:
 			status = "Wait %.1f s" % game.approach_delay
 		label(Vector2(30,403),"Visitors %d/2   %s" % [active,status],Color.SKY_BLUE)
 	label(Vector2(30,427),"Still %.1f s   %s" % [game.still_time,"Bait ready" if game.still_time>=2 and not b.free_flight and b.fear<0.2 else ""])
+	var voices := 0
+	for bug in game.bugs:
+		if bug.voice.playing and not bug.voice.stream_paused and minf(bug.voice.volume_db,bug.voice.max_db)>-80:
+			voices += 1
+	var voice := b.voice
+	var peak := "%.2f m %s" % [closest,closest_side] if closest < INF else "waiting"
+	draw_rect(Rect2(16,450,300,139),Color("12213bef"))
+	label(Vector2(30,474),"WINGS   %s    %d active" % [Listen.keys()[listen],voices],Color.SKY_BLUE)
+	label(Vector2(30,499),"Closest   "+peak)
+	label(Vector2(30,524),"%s   %.2fx   %.1f dB" % [voice.stream.resource_path.get_file(),voice.pitch_scale,minf(voice.volume_db,voice.max_db)])
+	label(Vector2(30,549),"J Solo    K Mute    L Reset closest")
+	label(Vector2(30,574),"Listener distance   %.2f m" % cam.position.distance_to(b.position))
 	draw_rect(Rect2(952,80,312,313),Color("12213bef"))
 	label(Vector2(966,106),"#%d   /   %s" % [game.bugs.find(b)+1,personality(b)],Color.SKY_BLUE)
 	for i in FIELDS.size():

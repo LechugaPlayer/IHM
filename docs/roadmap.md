@@ -95,3 +95,14 @@ Batch 2 is complete with all five branches in sequence. Next playtest immediate 
 
 1. `fix/combat` completes the electric sweep before sustained contact and filters held targets. Regression cases cover release timing, overlapping targets and physical contact.
 2. `fix/randomness` separates audio variation from gameplay. Seeded checks compare hit outcomes, subsequent rolls and flight paths with sound enabled and muted.
+
+Batch 3 is integrated into main.
+
+## Branch batch 4 - Wing audio
+
+Listener distance comes first. A close pass should be easy to locate and stop being intrusive as it leaves. Keep distant flight quiet and simple.
+
+1. **Active** `audio/debug-testing` adds the [wing inspector](../README.md#mosquito-development-tools). Establish a baseline with wings.wav. Use F5 and reset the closest reading before a pass. Compare left and right on headphones, then repeat with several flyers, solo and mute. Check that sleep still counts the same visitors.
+2. **Planned** `audio/wing-samples` verifies [credits and permissions](../AUDIO-CREDITS.md), preserves cleared sources and the offline recipe, then tests all six Enhanced loops. Compare seams and browser download cost. Keep sample choice and offsets independent of gameplay randomness.
+3. **Planned** `audio/flight-response` tunes distance falloff at the ear first. Compare the same approach, closest point and departure before adding pitch changes. Check silent landings and takeoff.
+4. **Planned** `audio/swarm-mixing` checks that one close pass stays distinct with 1, 6 and 9 flyers. Stress test 20 and 50 on desktop and web. Only adjust distant voices if they mask the nearest insect or cause clipping.
