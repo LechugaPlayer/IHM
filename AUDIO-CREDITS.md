@@ -41,3 +41,29 @@ IanFSA released both recordings under [CC0 1.0](https://creativecommons.org/publ
 | B1–B3 Enhanced | IanFSA, [Mosquito 1 Edit.wav](https://freesound.org/people/IanFSA/sounds/662970/) | [662970_4287394-lq.mp3](https://cdn.freesound.org/previews/662/662970_4287394-lq.mp3) |
 
 Run source-assets/generators/wings.py with the Python bundled with Blender 5.0 and FFmpeg on PATH. It isolates moving harmonics, synthesizes overtones, crossfades 380 ms and matches each loop to -25 LUFS. Reimport in Godot after rebuilding.
+
+## Bedroom ambience candidates (2026-12-26)
+
+[Open the listening page](docs/ambience.html) locally in a browser. Each Freesound page below listed [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) on review. These are online references only. No audio was downloaded, edited or shipped. The source links also lead to the original downloads. Freesound requires sign-in for originals.
+
+| Intended cue | Original recording | Creator | Duration | License |
+|---|---|---|---:|---|
+| Outside / Forest cicadas | [Cicadas](https://freesound.org/people/floft/sounds/527812/) | floft | 1:08 | CC0 |
+| Outside / Park cicadas | [Cicadas](https://freesound.org/people/dingoinlimbo/sounds/697878/) | dingoinlimbo | 0:19 | CC0 |
+| Outside / Summer crickets | [Crickets - Warm Summer Night - Ambient.wav](https://freesound.org/people/Speziax/sounds/645329/) | Speziax | 1:55 | CC0 |
+| Outside / Crickets and distant dogs | [Crickets, very distant barks summer night.wav](https://freesound.org/people/Daphne_in_Wonderland/sounds/383479/) | Daphne_in_Wonderland | 1:13 | CC0 |
+| Bedroom / Closed-window room | [Interior bedroom apartment night room tone roomtone.wav](https://freesound.org/people/franciscopcoutinho/sounds/466123/) | franciscopcoutinho | 3:00 | CC0 |
+| Bedroom / Distant highway | [room tone small trailer bedroom night quiet with distant highway traffic.flac](https://freesound.org/people/kyles/sounds/451181/) | kyles | 3:25 | CC0 |
+| Bedroom / Rotating fan | [Rotating fan loop](https://freesound.org/people/HenKonen/sounds/797668/) | HenKonen | 0:49 | CC0 |
+| Hall / Muffled news | [Muffled News Program](https://freesound.org/people/milcahrawr/sounds/735844/) | milcahrawr | 1:43 | CC0 |
+| Hall / Sports on TV | [Muffled Sports Program](https://freesound.org/people/milcahrawr/sounds/875353/) | milcahrawr | 8:36 | CC0 |
+| Hall / TV static | [TV Static.mp3](https://freesound.org/people/Gaiamuse/sounds/50500/) | Gaiamuse | 0:15 | CC0 |
+| Hall / Conversation A | [Hallway_1(people chatting in another room, voices).wav](https://freesound.org/people/o_ciz/sounds/475647/) | o_ciz | 2:32 | CC0 |
+| Hall / Conversation B | [Hallway_2(people chatting in another room, voices).wav](https://freesound.org/people/o_ciz/sounds/475650/) | o_ciz | 4:21 | CC0 |
+| Hall / Voice behind a wall | [Muffled talking (female)](https://freesound.org/people/UnrealQW/sounds/724979/) | UnrealQW | 0:28 | CC0 |
+| Street / Passing car | [Passing car by night.wav](https://freesound.org/people/trafficarte/sounds/457055/) | trafficarte | 0:37 | CC0 |
+| Street / Motorcycle | [Motorcycle pass by, distant, nighttime, village, Petruchio Sound Library](https://freesound.org/people/petruchio_ru/sounds/844927/) | petruchio_ru | 1:49 | CC0 |
+| Street / Distant bark A | [Dog Barking Distance - 1.wav](https://freesound.org/people/SpaceJoe/sounds/485962/) | SpaceJoe | 0:02 | CC0 |
+| Street / Distant bark B | [Dog barking in the distance](https://freesound.org/people/SpinOpel/sounds/843416/) | SpinOpel | 0:01 | CC0 |
+
+Before importing a selection, audition the complete excerpt for music, identifiable speech and stray cues. The TV uploader describes the underlying material as public domain. Confirm the selected excerpt before shipping. Record the local filename, edits and final use here on import. Only shipped assets belong in the suggested release credits.

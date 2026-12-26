@@ -2,6 +2,8 @@
 
 **Summer direction.** Cicadas are required. The placement and mix below are trials. [Current cues](core-loop.md) and [asset credits](../../AUDIO-CREDITS.md) describe the prototype.
 
+The [listening page](../ambience.html) groups 17 online CC0 candidates by location. Open the HTML locally with internet access. [Candidate credits](../../AUDIO-CREDITS.md) link to the recordings. These are listening options only.
+
 ## Build the room by ear
 
 | Layer | Sound list | Placement and timing |
