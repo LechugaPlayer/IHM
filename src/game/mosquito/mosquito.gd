@@ -325,7 +325,7 @@ func update_wings(distance_squared: float, pace: float, quiet: bool) -> void:
 		return
 	# Half amplitude at 38 cm. Smooth at the listener, steep beyond the ear.
 	var gain := 1.0/(1.0+distance_squared/(0.38*0.38))
-	var close_boost_db := 2.0*(1.0-smoothstep(0.4*0.4,0.8*0.8,distance_squared))
+	var close_boost_db := 4.0*(1.0-smoothstep(0.4*0.4,0.8*0.8,distance_squared))
 	voice.volume_db = -7.0+wing_trim_db+linear_to_db(gain)+close_boost_db
 	voice.pitch_scale = pitch*(1.0+minf(pace,5.0)*0.012)
 	if not voice.playing:
