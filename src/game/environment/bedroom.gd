@@ -79,6 +79,7 @@ func _ready() -> void:
 func spawn_bug(pos: Vector3, delay: float) -> void:
 	var bug := room.mosquito()
 	bug.position = pos
+	bug.pitch = swats.audio_rng.randf_range(0.87,1.09)
 	bug.setup(WINGS,delay)
 	bugs.append(bug)
 

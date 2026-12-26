@@ -22,6 +22,7 @@ $g = (Get-ChildItem build/godot/*console.exe).FullName
 & $g --headless --import
 & $g --headless --script tests/night.gd
 & $g --headless --script tests/combat.gd
+& $g --headless --script tests/randomness.gd
 & $g --audio-driver Dummy --script tests/capture.gd
 .\Play.cmd
 ```

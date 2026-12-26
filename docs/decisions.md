@@ -26,6 +26,10 @@ Use existing Python 3.14 and FFmpeg 8.1.2 for offline editing and Godot for play
 
 The [campaign constraints](game-design.md#summer-campaign-direction) keep failure funny. Lower earnings already slow purchases, so stacking confiscation, forced retries or lost upgrades would punish the same failure twice. A surprise check can also clear suspicion and drive mosquitoes away, giving a struggling player an opening. Separate support items from weapons so revealing a target never requires putting away the tool needed to hit it.
 
+## Randomness and sound
+
+Keep sample choice and pitch variation on the audio player's own random generator. Gameplay uses the seeded global sequence. Muting skips sounds and must leave the next hit roll and flight path unchanged. A practice replay reproduces gameplay even if the sound variations differ.
+
 ## Browser scope
 
 Aim for a short, funny itch.io session that runs in a desktop browser. Keep the [release scope](game-design.md) small so players can start quickly and the team can test the whole loop. Windows launchers support local development. A successful native run does not verify web delivery. Keep speculative variants out of release planning until an explicit decision changes scope.

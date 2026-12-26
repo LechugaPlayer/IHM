@@ -6,7 +6,7 @@ var timer := 0.0
 var goal := Vector3.ZERO
 var velocity := Vector3.ZERO
 var phase := randf()*TAU
-var pitch := randf_range(0.87,1.09)
+var pitch := 1.0
 var model := preload("res://assets/mosquitoes/Mosquito.glb").instantiate()
 var left: Node3D
 var right_wing: Node3D

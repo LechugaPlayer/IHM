@@ -9,6 +9,7 @@ var contact := AudioStreamPlayer.new()
 var hall := AudioStreamPlayer3D.new()
 var button := AudioStreamPlayer3D.new()
 var last_beat := -1
+var audio_rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	for player in [whoosh,contact,hall,button]:
@@ -21,14 +22,14 @@ func _ready() -> void:
 	contact.volume_db = -6
 
 func swing(hands: bool) -> void:
-	whoosh.stream = AIR.pick_random()
+	whoosh.stream = AIR[audio_rng.randi_range(0,AIR.size()-1)]
 	whoosh.volume_db = -16 if hands else -9
-	whoosh.pitch_scale = randf_range(0.94,1.08)
+	whoosh.pitch_scale = audio_rng.randf_range(0.94,1.08)
 	whoosh.play()
 
 func play_hit(weapon: int) -> void:
 	contact.stream = HITS[weapon]
-	contact.pitch_scale = randf_range(0.95,1.05)
+	contact.pitch_scale = audio_rng.randf_range(0.95,1.05)
 	contact.play()
 
 func approach(seconds: float, muted: bool) -> void:
@@ -43,7 +44,7 @@ func approach(seconds: float, muted: bool) -> void:
 		return
 	hall.stream = DOOR if beat==9 else STEPS[beat%3]
 	hall.volume_db = -20+beat*1.4
-	hall.pitch_scale = 1.0 if beat==9 else randf_range(0.89,1.04)
+	hall.pitch_scale = 1.0 if beat==9 else audio_rng.randf_range(0.89,1.04)
 	hall.play()
 
 func stop_all() -> void:

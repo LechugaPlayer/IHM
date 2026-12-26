@@ -94,3 +94,4 @@ Batch 2 is complete with all five branches in sequence. Next playtest immediate 
 ## Branch batch 3
 
 1. `fix/combat` completes the electric sweep before sustained contact and filters held targets. Regression cases cover release timing, overlapping targets and physical contact.
+2. `fix/randomness` separates audio variation from gameplay. Seeded checks compare hit outcomes, subsequent rolls and flight paths with sound enabled and muted.
