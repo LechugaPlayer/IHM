@@ -1,0 +1,133 @@
+extends Node2D
+
+const Bug = preload("res://src/game/mosquito/mosquito.gd")
+const COLORS := [Color("83efcb"), Color("ffcf78"), Color("ff8978"), Color("ff984c"),
+	Color("cdabff"), Color.WHITE, Color("aab7cd")]
+const SEED := 426
+@onready var game: Node3D = get_parent()
+var selected: Bug
+var detail := true
+var trails := false
+var trail := PackedVector3Array()
+var frozen := false
+var slow := false
+var step := false
+var ticks := 0
+var seeded := false
+var previous := -1
+var transition := "Observing"
+
+func reset(new_round := true) -> void:
+	frozen = false
+	slow = false
+	step = false
+	if new_round and seeded:
+		randomize()
+		seeded = false
+	select_bug(null)
+	queue_redraw()
+
+func select_bug(bug: Bug) -> void:
+	selected = bug
+	previous = -1
+	transition = "Observing"
+	trail.clear()
+
+func handle(key: Key) -> bool:
+	match key:
+		KEY_F2: detail = not detail
+		KEY_F3:
+			if game.bugs.size():
+				select_bug(game.bugs[(game.bugs.find(selected)+1) % game.bugs.size()])
+		KEY_F4:
+			trails = not trails
+			trail.clear()
+		KEY_F5:
+			if game.practice:
+				seeded = false
+				seed(SEED)
+				game.start_night(true)
+				seeded = true
+		KEY_F7: slow = not slow
+		KEY_F8:
+			frozen = not frozen
+			step = false
+		KEY_F9: step = frozen
+		_: return false
+	queue_redraw()
+	return true
+
+func advance() -> bool:
+	if frozen:
+		var run := step
+		step = false
+		return run
+	ticks += 1
+	return not slow or ticks % 4 == 0
+
+func record() -> void:
+	queue_redraw()
+	if game.done or game.bugs.is_empty():
+		select_bug(null)
+		return
+	if not is_instance_valid(selected) or not game.bugs.has(selected):
+		select_bug(game.bugs[0])
+	if previous != selected.mode:
+		if previous >= 0:
+			transition = "%s to %s" % [Bug.Mode.keys()[previous],Bug.Mode.keys()[selected.mode]]
+			if selected.mode == Bug.Mode.FLEE:
+				match previous:
+					Bug.Mode.STUN: transition = "STUN to FLEE"
+					Bug.Mode.REST: transition = "Disturbed at rest"
+					_: transition = "Nearby swing"
+			elif selected.mode == Bug.Mode.STUN:
+				transition = "Survived contact"
+		previous = selected.mode
+	if trails:
+		if trail.size() >= 90:
+			trail.remove_at(0)
+		trail.append(selected.position)
+
+func label(pos: Vector2, line: String, color := Color.WHITE) -> void:
+	draw_string(ThemeDB.fallback_font,pos,line,HORIZONTAL_ALIGNMENT_LEFT,-1,16,color)
+
+func _draw() -> void:
+	if game.done or game.waiting:
+		return
+	var cam: Camera3D = game.room.camera
+	if not is_instance_valid(selected) and game.bugs.size():
+		select_bug(game.bugs[0])
+	for i in range(1,trail.size()):
+		if cam.is_position_in_frustum(trail[i-1]) and cam.is_position_in_frustum(trail[i]):
+			draw_line(cam.unproject_position(trail[i-1]),cam.unproject_position(trail[i]),Color.SKY_BLUE,2)
+	var modes := Bug.Mode.keys()
+	for i in game.bugs.size():
+		var bug: Bug = game.bugs[i]
+		if not cam.is_position_in_frustum(bug.position):
+			continue
+		var p := cam.unproject_position(bug.position)
+		var color: Color = COLORS[bug.mode]
+		if bug.is_buzzing() and not cam.is_position_behind(bug.goal):
+			var end := cam.unproject_position(bug.goal)
+			draw_line(p,end,Color(color,0.65),1.5)
+			draw_circle(end,5,color,false,2)
+		draw_arc(p,19 if selected==bug else 12,0,TAU,32,color,2)
+		var tag := p+Vector2(17,-18)
+		draw_rect(Rect2(tag-Vector2(4,17),Vector2(137,23)),Color("12213bea"))
+		label(tag,"#%d  %s" % [i+1,modes[bug.mode]],color)
+	draw_rect(Rect2(16,80,300,104),Color("12213bef"))
+	label(Vector2(30,104),"FLIGHT   /   "+("Frozen" if frozen else ("0.25x" if slow else "Live")),Color.SKY_BLUE)
+	label(Vector2(30,127),"F1 Hide    F2 Details    F3 Next")
+	label(Vector2(30,149),"F4 Trail    F7 Slow    F8 Freeze")
+	label(Vector2(30,171),"F9 Step"+("    F5 Practice seed 426" if game.practice else ""))
+	if not detail or not is_instance_valid(selected):
+		return
+	var b := selected
+	draw_rect(Rect2(16,191,300,219),Color("12213bef"))
+	label(Vector2(30,217),"#%d   %s    %.2f s left" % [game.bugs.find(b)+1,modes[b.mode],b.timer],COLORS[b.mode])
+	label(Vector2(30,242),"Last   "+transition)
+	label(Vector2(30,267),"Speed %.2f m/s    Range %.2f m" % [b.velocity.length(),cam.position.distance_to(b.position)])
+	label(Vector2(30,292),"Goal   "+(str(b.goal.snappedf(0.01)) if b.is_buzzing() else "None"))
+	label(Vector2(30,317),("Seed 426" if seeded else "Random start")+"    "+("In view" if cam.is_position_in_frustum(b.position) else "Off screen"))
+	label(Vector2(30,357),"Personality, fear and fatigue",Color.LIGHT_GRAY)
+	label(Vector2(30,382),"Not simulated yet",Color.LIGHT_GRAY)

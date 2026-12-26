@@ -61,6 +61,7 @@ var caught := 0
 var grounded := false
 const FINAL_CHECK := 5.0
 var muted := false
+var inspector: Node2D
 
 func _ready() -> void:
 	add_child(room)
@@ -79,6 +80,8 @@ func spawn_bug(pos: Vector3, delay: float) -> void:
 	bugs.append(bug)
 
 func start_night(single := false) -> void:
+	if inspector:
+		inspector.reset()
 	if practice or single:
 		weapon = Weapon.HANDS
 	swats.stop_all()
@@ -332,6 +335,17 @@ func _notification(what: int) -> void:
 		pause_play(true)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo and not (waiting or done or paused):
+		if event.keycode == KEY_F1:
+			if not inspector:
+				inspector = load("res://tools/flight_debug.gd").new()
+				add_child(inspector)
+			else:
+				inspector.reset(false)
+				inspector.visible = not inspector.visible
+			return
+		if inspector and inspector.visible and inspector.handle(event.keycode):
+			return
 	if done:
 		shop.handle(event)
 		return
@@ -450,6 +464,8 @@ func _physics_process(dt: float) -> void:
 	if done or waiting:
 		hud.queue_redraw()
 		return
+	if inspector and inspector.visible and not inspector.advance():
+		return
 	notice -= dt
 	if not sleeping:
 		move_kid(dt)
@@ -479,6 +495,8 @@ func _physics_process(dt: float) -> void:
 			previous_sweep = edge
 	tick_night(dt)
 	pose()
+	if inspector and inspector.visible:
+		inspector.record()
 	if done:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	hud.queue_redraw()

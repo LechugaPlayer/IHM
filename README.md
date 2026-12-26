@@ -46,3 +46,26 @@ Run the import on a fresh checkout before using either launcher. The last comman
 Open Listen.cmd to preview 11 effects without gameplay or spatial processing. Press Space to stop a loop. See [AUDIO-CREDITS.md](AUDIO-CREDITS.md) for original creators, links and license information. Keep the source WAVs and OGGs under source-assets/audio and the Godot import settings next to the 11 runtime WAVs.
 
 To rebuild, run python source-assets/generators/audio.py with FFmpeg on PATH, then run the Godot import and tests above. No audio editor or service is needed to play the game.
+
+## Mosquito development tools
+
+In a debug build, start practice with P or a night with Enter, then press F1. The overlay loads on demand. F1 again hides it and resumes normal speed. The rings identify insects by current list position. Colored lines point toward flight goals, and a blue trail shows recent movement. Resting and stunned insects have no flight goal.
+
+| Key | Action |
+|---|---|
+| F2 | Toggle selected insect details |
+| F3 | Select the next insect, including those outside the camera view |
+| F4 | Toggle the selected insect's last 90 simulation ticks |
+| F5 | Restart practice with seed 426. Repeat with identical input and timing to compare flight |
+| F7 | Toggle quarter-speed simulation |
+| F8 | Freeze or resume simulation. Camera look and audio remain live |
+| F9 | Advance one physics tick while frozen |
+
+The last transition is observed at tick boundaries. Personality, fear and fatigue have no runtime values yet. F5 resets the global random sequence for this practice round, including hit rolls. The next round returns to a random start.
+
+Run the overlay regression with the same Godot executable as above. The graphical run also writes build/flight.png.
+
+```powershell
+& $g --headless --script tests/flight_debug.gd
+& $g --audio-driver Dummy --script tests/flight_debug.gd
+```
