@@ -105,4 +105,6 @@ Listener distance comes first. A close pass should be easy to locate and stop be
 1. **Implemented** `audio/debug-testing` adds the [wing inspector](../README.md#mosquito-development-tools). Establish a baseline with wings.wav. Use F5 and reset the closest reading before a pass. Compare left and right on headphones, then repeat with several flyers, solo and mute. Check that sleep still counts the same visitors.
 2. **Implemented** `audio/wing-samples` includes six [CC0 loops](../AUDIO-CREDITS.md), source previews and an offline rebuild. Compare F1–F6 in Listen.cmd and check repeated passes in practice.
 3. **Implemented** `audio/flight-response` centers falloff on close passes and limits pitch variation from speed. Check the approach, closest point and departure on headphones.
-4. **Planned** `audio/swarm-mixing` checks that one close pass stays distinct with 1, 6 and 9 flyers. Stress test 20 and 50 on desktop and web. Only adjust distant voices if they mask the nearest insect or cause clipping.
+4. **Implemented** `audio/swarm-mixing` keeps the first 80 cm at full priority and reduces crowded background voices. Desktop checks passed at 1, 6, 9, 20 and 50. Confirm left/right tracking, fatigue, seams and warning audibility by ear before merging.
+
+Batch 4 is stacked in the order above. Review the integrated tip on `audio/swarm-mixing`. Merge only after listening approval.

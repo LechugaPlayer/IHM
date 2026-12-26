@@ -21,3 +21,9 @@
 4. After several nights record missed warnings, wrong turns, requests to lower volume, muting and relief after kills. Test separate wing, room, weapon and warning levels if needed. Repeat muted with visual warnings.
 
 Mix volume never changes gameplay suspicion. Source free recordings only when needed, credit each one and measure web download size before adding more layers.
+
+## Close-pass listening check
+
+Use P, F1, F5 and stand still. Watch the closest distance and side when a visitor passes. L clears the minimum. Repeat facing the opposite way. In a normal night select a visitor with F3 and compare J (solo), J (all) and K (mute that visitor). The close pass should stay clear with other voices present. Check a landing, stun, fan switch, warning and kill. Distant voices should fade without an abrupt step. Confirm again on laptop speakers.
+
+The swarm scene compares estimated background power with one mosquito at 38 cm and all others at 1.51 m, then advances each group for 180 simulation ticks. This checks control levels, not actual audio peaks or perceived loudness.

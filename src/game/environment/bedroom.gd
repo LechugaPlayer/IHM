@@ -506,8 +506,29 @@ func update_flight(dt: float, movement: Vector3) -> void:
 		if not practice and roaming and (bug.mode == Insect.Mode.APPROACH or bug.mode == Insect.Mode.PASS):
 			visitors += 1
 			approach_delay = 0.65
+	mix_wings()
+
+const CLOSE_SQ := 0.8*0.8
+const DISTANT_SQ := 1.5*1.5
+const BACKGROUND_POWER := 0.004
+
+func mix_wings() -> void:
+	# Each flyer has just written its unmodified level. Estimate the combined
+	# power of uncorrelated background loops before applying the fan.
+	var power := 0.0
+	for bug in bugs:
+		var distance_sq := bug.position.distance_squared_to(room.camera.position)
+		if distance_sq > CLOSE_SQ:
+			var amplitude := bug.voice.volume_linear
+			power += amplitude*amplitude*smoothstep(CLOSE_SQ,DISTANT_SQ,distance_sq)
 		if fan_on:
 			bug.voice.volume_db -= 6
+	if power <= BACKGROUND_POWER:
+		return
+	var reduction := linear_to_db(sqrt(BACKGROUND_POWER/power))
+	for bug in bugs:
+		var distance_sq := bug.position.distance_squared_to(room.camera.position)
+		bug.voice.volume_db += reduction*smoothstep(CLOSE_SQ,DISTANT_SQ,distance_sq)
 
 func _physics_process(dt: float) -> void:
 	if paused:

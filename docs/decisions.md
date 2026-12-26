@@ -48,3 +48,9 @@ Godot 4.8 single-thread Web release, identical export preset, before and after a
 ## Wing distance
 
 Use the camera as the audio listener, matching the positional player and its stereo direction. The amplitude curve 1/(1 + (distance/0.38 m)^2) puts the strongest change near the existing ear targets. The Enhanced loops already fluctuate, so only speed shifts the individual pitch. Sleep still uses its own 1.5 m rule.
+
+## Swarm balance
+
+Sum squared linear gains for independent wing loops. Above 0.004 (about -24 dB combined), scale distant voices toward that budget. Blend the contribution and correction smoothly over squared distance from 0.8 m to 1.5 m so a passing insect never switches groups abruptly. This estimate is not a peak limiter. Apply the fan reduction separately so it is never normalized away.
+
+Godot 4.8 desktop with Dummy audio, fixed test layout and seed 426. With 49 background flyers at 1.51 m the gain power went from 0.03505 to 0.004, while one flyer at 38 cm retained its level. With five background flyers it stayed at 0.00331. Reproduce with tests/swarm.tscn.
