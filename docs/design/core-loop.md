@@ -24,6 +24,14 @@ The parent check plays approaching footsteps and a door cue from the hallway. M 
 
 During overlapping visits the HUD and footsteps follow the earlier inspection. Excess buzzing resets quiet progress immediately, even during the initial grace period or while pretending. The grace period starts only on getting into bed.
 
+## Mosquito personality
+
+Each mosquito rolls five stable traits at spawn. Aggression shortens the wait before an undisturbed approach. Boldness brings ear passes closer and lets the child get nearer at rest. Persistence shortens the wait after a scare and allows retries at higher fear. Rest preference sets the base rest to 2–6 seconds. Altitude biases the landing height on either wall.
+
+Fear and fatigue range from 0 to 1. A scare adds 0.35 fear. Surviving contact adds 0.8 instead, with no second fear charge for the recovery escape. Fear falls by 0.08 per second outside stun and escape. High fear delays approaches and makes a resting mosquito easier to scare.
+
+Flight builds fatigue, especially during passes and escapes. Each escape adds 0.16 immediately. Tired mosquitoes escape more slowly. At 0.75 fatigue they seek the nearer wall, finishing a pass or escape first. Rest lasts up to four extra seconds from fatigue and recovers 0.16 per second. A tired mosquito tolerates a closer approach at rest.
+
 ## Morning
 
 - In the morning notebook, click or press 1/2/3 to equip or purchase. The swatter costs one star and unlocks access to the electric racket for two additional stars. Purchases equip immediately. U buys one extra tolerance for one star, up to two upgrades. Enter advances to the next night. Add one insect each night up to nine. Progress lasts for the current session.

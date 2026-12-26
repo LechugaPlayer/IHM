@@ -4,6 +4,15 @@ const Bug = preload("res://src/game/mosquito/mosquito.gd")
 const COLORS := [Color("83efcb"), Color("ffcf78"), Color("ff8978"), Color("ff984c"),
 	Color("cdabff"), Color.WHITE, Color("aab7cd")]
 const SEED := 426
+const FIELDS := [&"aggression",&"boldness",&"persistence",&"rest_preference",&"altitude",&"fear",&"fatigue"]
+const LABELS := ["Aggression","Boldness","Persistence","Rest preference","Altitude","Fear","Fatigue"]
+const PRESETS := ["Ordinary","The Asshole","Coward","Stalker","Lazy One","Acrobat"]
+const VALUES := [
+	[50,50,50,50,50], [95,90,95,10,50], [35,10,15,80,85],
+	[40,20,95,30,40], [15,60,20,95,20], [80,55,65,20,95]
+]
+var field := 0
+var preset := -1
 @onready var game: Node3D = get_parent()
 var selected: Bug
 var detail := true
@@ -33,6 +42,7 @@ func reset(new_round := true) -> void:
 
 func select_bug(bug: Bug) -> void:
 	selected = bug
+	preset = -1
 	previous = -1
 	transition = "Observing"
 	trail.clear()
@@ -60,6 +70,20 @@ func handle(key: Key) -> bool:
 			frozen = not frozen
 			step = false
 		KEY_F9: step = frozen
+		KEY_F10, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT:
+			if not detail or not is_instance_valid(selected):
+				return false
+			if key == KEY_F10:
+				preset = (preset+1)%PRESETS.size()
+				for i in 5:
+					selected.set(FIELDS[i],VALUES[preset][i]/100.0)
+			elif key == KEY_UP or key == KEY_DOWN:
+				field = posmod(field+(1 if key == KEY_DOWN else -1),FIELDS.size())
+			else:
+				var value: float = selected.get(FIELDS[field])
+				selected.set(FIELDS[field],clampf(value+(0.05 if key == KEY_RIGHT else -0.05),0,1))
+				if field < 5:
+					preset = -1
 		_: return false
 	queue_redraw()
 	return true
@@ -160,4 +184,15 @@ func _draw() -> void:
 	label(Vector2(30,374),"Acceleration   %.1f m/s²" % b.acceleration.length())
 	if game.practice:
 		label(Vector2(30,403),"F6   Free flight   "+("ON" if free_flight else "OFF"),Color.SKY_BLUE)
-	label(Vector2(30,427),"Traits, fear, fatigue pending",Color.LIGHT_GRAY)
+	draw_rect(Rect2(952,80,312,313),Color("12213bef"))
+	label(Vector2(966,106),"#%d   /   %s" % [game.bugs.find(b)+1,PRESETS[preset] if preset>=0 else "Individual"],Color.SKY_BLUE)
+	for i in FIELDS.size():
+		var value: float = b.get(FIELDS[i])
+		var y := 137+i*27+(10 if i>=5 else 0)
+		var tint := Color("ffcf78") if i==field else (Color("ff8978") if i>=5 else Color("83efcb"))
+		label(Vector2(966,y),("> " if i==field else "  ")+LABELS[i],tint)
+		draw_rect(Rect2(1114,y-10,80,8),Color("394467"))
+		draw_rect(Rect2(1114,y-10,80*value,8),tint)
+		label(Vector2(1204,y),"%d%%" % roundi(value*100),tint)
+	label(Vector2(966,352),"Up / Down select    Left / Right edit")
+	label(Vector2(966,377),"F10   Next personality preset",Color.SKY_BLUE)

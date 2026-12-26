@@ -83,5 +83,6 @@ Both changes are integrated on main.
 
 ## Branch batch 2
 
-1. `ai/debug-tools` adds the optional [flight inspector](../README.md#mosquito-development-tools), practice seed and simulation controls. Verify tracking through a kill and respawn, then compare a repeatable approach with and without the overlay. Personality presets and live trait editing await actual behavior values.
+1. `ai/debug-tools` adds the optional [flight inspector](../README.md#mosquito-development-tools), practice seed and simulation controls. Tracking and seeded playback verified.
 2. `ai/flight` builds on the inspector with eight roaming maneuvers, fixed pass targets, wall landings, bed clearance and F6 free flight. Automated checks cover two minutes of seeded motion and both perches. Playtest whether hovering gives enough time to line up a clap and whether the passes feel readable.
+3. `ai/personality` adds five traits, fear, fatigue and inspector presets directly to the existing flight states. Compare retry timing after a scare and whether repeated escapes create a usable opportunity for a clap.

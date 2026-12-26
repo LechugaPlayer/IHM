@@ -66,7 +66,7 @@ Implemented describes the build. Approved sets direction for the stated mileston
 
 | Topic | Status and question |
 |---|---|
-| [Mosquitoes](design/mosquitoes.md) | Five personality traits approved for exploration. Can players recognize a repeat visitor? |
+| [Mosquitoes](design/mosquitoes.md) | Five traits, fear and fatigue implemented. Can players recognize a repeat visitor? |
 | [Contact and kills](design/game-feel.md) | Proposed tuning. Does the player understand each hit and enjoy clearing a group? |
 | [Sound](design/audio.md) | Proposed mix. Can players hear an approach through a swarm without fatigue? |
 | [Parents](design/parents.md) | Campaign constraints above apply. How do light, TV and footsteps communicate risk? |

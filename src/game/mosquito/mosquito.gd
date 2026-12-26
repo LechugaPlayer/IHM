@@ -21,6 +21,13 @@ var heading := Vector3.ZERO
 var acceleration := Vector3.ZERO
 var flap_phase := 0.0
 var free_flight := false
+var aggression := randf()
+var boldness := randf()
+var persistence := randf()
+var rest_preference := randf()
+var altitude := randf()
+var fear := 0.0
+var fatigue := 0.0
 
 func setup(sample: AudioStreamWAV, delay: float) -> void:
 	add_child(model)
@@ -32,11 +39,11 @@ func setup(sample: AudioStreamWAV, delay: float) -> void:
 	voice.volume_db = -80
 	add_child(voice)
 	roam()
-	timer = delay
+	timer = delay * lerpf(1.6,0.65,aggression)
 
 func roam() -> void:
 	mode = Mode.ROAM
-	timer = randf_range(1.2,2.7)
+	timer = randf_range(1.2,2.7) * lerpf(2.2,0.55,aggression)
 	commitment = 0.0
 
 func choose_move() -> void:
@@ -69,10 +76,13 @@ func take_off() -> void:
 	rotation = Vector3.ZERO
 
 func flee(eye: Vector3) -> void:
+	if mode != Mode.STUN:
+		fear = minf(1.0,fear+0.35)
+	fatigue = minf(1.0,fatigue+0.16)
 	if mode == Mode.REST:
 		take_off()
 	mode = Mode.FLEE
-	timer = 0.55
+	timer = 0.35 if fatigue >= 0.75 else 0.55
 	var away := (position-eye).normalized()
 	goal = position + away*2.2 + Vector3(randf_range(-2,2),1,randf_range(-2,2))
 	goal.y = clampf(goal.y, minf(position.y+0.8,3.2),3.2)
@@ -81,6 +91,7 @@ func flee(eye: Vector3) -> void:
 		goal = position.move_toward(Vector3(0,2,0),2.4)
 
 func stun(direction: Vector3) -> void:
+	fear = minf(1.0,fear+0.8)
 	rotation = Vector3.ZERO
 	mode = Mode.STUN
 	timer = randf_range(1.6,2.7)
@@ -90,27 +101,59 @@ func stun(direction: Vector3) -> void:
 func is_buzzing() -> bool:
 	return mode != Mode.STUN and mode != Mode.REST
 
+func seek_wall() -> void:
+	mode = Mode.LAND
+	timer = 6.5
+	var height := clampf(lerpf(0.85,2.85,altitude)+randf_range(-0.22,0.22),0.65,3.05)
+	if fatigue >= 0.75:
+		# Take the shorter route to one of the two existing perches.
+		if HIGH.x-position.x < HIGH.z-position.z:
+			goal = Vector3(HIGH.x,height,clampf(position.z,-3,3))
+		else:
+			goal = Vector3(clampf(position.x,-4.6,4.6),height,HIGH.z)
+	elif randf()<0.5:
+		goal = Vector3(HIGH.x,height,randf_range(-3,3))
+	else:
+		goal = Vector3(randf_range(-4.6,4.6),height,HIGH.z)
+
 func fly(dt: float, camera: Camera3D, quiet: bool) -> void:
 	var eye := camera.position
 	var right := camera.basis.x
 	timer -= dt
 	phase += dt
 	var old_velocity := velocity
+	if mode != Mode.FLEE and mode != Mode.STUN:
+		fear = maxf(0,fear-dt*0.08)
+	if mode == Mode.REST:
+		fatigue = maxf(0,fatigue-dt*0.16)
+	elif is_buzzing() and not free_flight:
+		var effort := 0.018
+		match mode:
+			Mode.APPROACH: effort = 0.03
+			Mode.PASS: effort = 0.055
+			Mode.FLEE: effort = 0.14
+		fatigue = minf(1,fatigue+dt*effort)
+		if fatigue >= 0.75 and (mode == Mode.ROAM or mode == Mode.APPROACH):
+			seek_wall()
 	if timer <= 0:
 		match mode:
 			Mode.ROAM:
 				if free_flight:
 					roam()
+				elif fear > 0.1+0.55*persistence:
+					timer = 0.25
 				else:
 					side = -1.0 if randf()<0.5 else 1.0
 					mode = Mode.APPROACH
 					timer = 4.0
-			Mode.PASS, Mode.FLEE:
-				mode = Mode.LAND
-				goal = Vector3(randf_range(-4.6,4.6),randf_range(1.3,2.7),HIGH.z)
-				if randf()<0.5:
-					goal = Vector3(HIGH.x,randf_range(0.6,2.6),randf_range(-3,3))
-				timer = 6.5
+			Mode.PASS:
+				seek_wall()
+			Mode.FLEE:
+				if fatigue >= 0.75 or fear > 0.15+0.65*persistence:
+					seek_wall()
+				else:
+					roam()
+					timer = lerpf(3.5,0.65,persistence)
 			Mode.STUN:
 				flee(eye)
 			Mode.REST:
@@ -142,7 +185,7 @@ func fly(dt: float, camera: Camera3D, quiet: bool) -> void:
 				Move.GLIDE: speed = 1.55
 				Move.DIVE, Move.ASCEND: speed = 1.75
 		Mode.APPROACH:
-			goal = (eye + right*side*0.48).clamp(LOW,HIGH)
+			goal = (eye + right*side*lerpf(0.72,0.3,boldness)).clamp(LOW,HIGH)
 			speed = 2.05
 			if position.distance_to(goal)<0.42:
 				mode = Mode.PASS
@@ -152,21 +195,21 @@ func fly(dt: float, camera: Camera3D, quiet: bool) -> void:
 			speed = minf(3.35,position.distance_to(goal)*6)
 			steering = 18
 		Mode.FLEE:
-			speed = minf(5.5,position.distance_to(goal)*7)
-			steering = 29
+			speed = minf(5.5-2.2*fatigue,position.distance_to(goal)*7)
+			steering = 29-10*fatigue
 		Mode.LAND:
 			var distance_left := position.distance_to(goal)
 			speed = minf(2.15,distance_left*5)
 			if distance_left < 0.055:
 				position = goal
 				mode = Mode.REST
-				timer = randf_range(1.4,3.2)
+				timer = lerpf(2.0,6.0,rest_preference)+4.0*fatigue
 				velocity = Vector3.ZERO
 				# Local up points away from the wall, nose points up.
 				basis = Basis(Vector3.FORWARD,Vector3.LEFT,Vector3.UP) if goal.x == HIGH.x else Basis(Vector3.RIGHT,Vector3.FORWARD,Vector3.UP)
 				model.rotation = Vector3.ZERO
 		Mode.REST:
-			if position.distance_to(eye)<0.85:
+			if position.distance_to(eye)<lerpf(1.08,0.58,boldness)+0.18*fear-0.25*fatigue:
 				flee(eye)
 		Mode.STUN:
 			velocity.y -= 11*dt
