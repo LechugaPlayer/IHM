@@ -12,6 +12,8 @@ Enter starts the clock. WASD follows camera yaw. Mouse look turns the child. Esc
 
 ## Combat
 
+The electric racket finishes its physical sweep even on a quick tap. A swing can finish a stunned or resting insect. Once the swing ends, the held zap and its crosshair consider only flying insects in reach. Releasing the button ends the current without replaying a missed sweep.
+
 - Start with a silent two-handed clap (1.18 m reach, 40% kill chance). The swatter and electric racket reach 2.15 m. The swatter has a 65% kill chance on contact and adds 13 noise. The electric racket has 95% and adds 41. Hold after swinging to zap flying targets in the crosshair for 18 noise per second plus 25 per zap. The crosshair helps aim. After an 80 ms windup the racket checks a right-to-left arc for 80 ms using current aim and reach. One contact per swing. A miss can scare nearby insects. Survivors fall silent for 1.6 to 2.7 seconds before escaping.
 - Each mosquito has its own directional buzz and changing pitch. It wanders, approaches an ear, passes by and seeks a wall to rest. Resting insects go silent. The fan reduces wing volume.
 - Roaming mixes drift, hover, dart, zigzag, circle, glide, dive and ascent. Short maneuvers can end at a room boundary or a change of state. Steering limits acceleration, and flight speed affects wings and pitch. An ear approach tracks the camera until the pass begins. The pass then keeps its original destination for 0.78 seconds unless interrupted. Mosquitoes climb over the bed, slow down before landing on either of two walls and push off on departure.

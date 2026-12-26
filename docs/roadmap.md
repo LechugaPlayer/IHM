@@ -90,3 +90,7 @@ Both changes are integrated on main.
 5. `ai/coordination` limits deliberate visitors, staggers ear approaches and leaves recovery gaps. The inspector shows visitors separately from nearby flyers.
 
 Batch 2 is complete with all five branches in sequence. Next playtest immediate sleep with and without the fan, then compare hunting one visitor with chasing the whole swarm. The fan remains strong in seeded tests.
+
+## Branch batch 3
+
+1. `fix/combat` completes the electric sweep before sustained contact and filters held targets. Regression cases cover release timing, overlapping targets and physical contact.

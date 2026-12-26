@@ -421,10 +421,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			hit = false
 			make_noise(NOISE[weapon])
 
+func zap_active() -> bool:
+	return charging and swing <= 0.30 and not impact
+
 func pick() -> void:
 	target = null
 	var best := INF
+	var held_zap := zap_active()
 	for bug in bugs:
+		if held_zap and (not bug.is_buzzing() or not in_reach(bug)):
+			continue
 		var local := room.camera.to_local(bug.position)
 		if local.z >= -0.025:
 			continue
@@ -515,20 +521,21 @@ func _physics_process(dt: float) -> void:
 	position_eyes()
 	burst = maxf(0,burst-dt)
 	update_flight(dt,movement)
-	pick()
 	if not sleeping and burst <= 0.12:
 		swing = maxf(0,swing-dt)
 		if weapon == Weapon.HANDS and impact and swing <= 0.34:
 			sweep_contact(0.0,0.0)
-		elif charging and swing <= 0.30:
-			make_noise(18*dt)
-			if is_instance_valid(target) and in_reach(target) and target.is_buzzing():
-				strike(target,randf())
-				make_noise(25)
 		elif weapon != Weapon.HANDS and impact and swing <= 0.38:
 			var edge := maxf(-0.36,0.55-(0.38-swing)*11.375)
 			sweep_contact(previous_sweep,edge)
 			previous_sweep = edge
+	# Resolve the last physical segment before selecting a sustained zap target.
+	pick()
+	if not sleeping and burst <= 0.12 and zap_active():
+		make_noise(18*dt)
+		if is_instance_valid(target):
+			strike(target,randf())
+			make_noise(25)
 	tick_night(dt)
 	pose()
 	if inspector and inspector.visible:

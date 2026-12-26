@@ -21,6 +21,7 @@ PowerShell from the root (no separate compilation step):
 $g = (Get-ChildItem build/godot/*console.exe).FullName
 & $g --headless --import
 & $g --headless --script tests/night.gd
+& $g --headless --script tests/combat.gd
 & $g --audio-driver Dummy --script tests/capture.gd
 .\Play.cmd
 ```
