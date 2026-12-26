@@ -1,0 +1,39 @@
+extends SceneTree
+
+var failures := 0
+
+func check(ok: bool, message: String) -> void:
+	if not ok:
+		failures += 1
+		push_error(message)
+
+func _initialize() -> void:
+	var game := preload("res://src/game/environment/bedroom.tscn").instantiate()
+	root.add_child(game)
+	await process_frame
+	game.set_physics_process(false)
+	game.start_night(true)
+	var bug = game.bugs[0]
+	var sample = bug.voice.stream
+	check(game.WINGS.has(sample) and bug.wing_offset >= 0 and bug.wing_offset < sample.get_length(),"Loop and offset")
+	check(bug.pitch >= 0.94 and bug.pitch <= 1.06 and absf(bug.wing_trim_db)<=1.5,"Individual pitch and gain")
+	bug.update_wings(0,0,false)
+	var peak: float = bug.voice.volume_db
+	bug.update_wings(0.38*0.38,0,false)
+	check(absf(bug.voice.volume_db-peak+6.02)<0.01,"Half amplitude at 38 cm")
+	bug.update_wings(2.25,10,false)
+	check(bug.voice.volume_db < peak-24,"Quiet at sleep boundary")
+	check(is_equal_approx(bug.voice.pitch_scale,bug.pitch*1.06),"Pitch cap")
+	bug.update_wings(0,0,true)
+	check(bug.voice.volume_db <= -80,"Mute overrides proximity")
+	bug.mode = bug.Mode.REST
+	bug.update_wings(0,0,false)
+	check(bug.voice.volume_db <= -80,"Rest")
+	bug.mode = bug.Mode.ROAM
+	bug.update_wings(0,0,false)
+	check(bug.voice.stream == sample and is_equal_approx(bug.voice.volume_db,peak),"Same voice after takeoff")
+	bug.stun(Vector3.RIGHT)
+	check(bug.voice.volume_db <= -80,"Immediate stun")
+	if failures == 0:
+		print("PASS wing identity, distance, pitch, mute and transitions")
+	quit(failures)

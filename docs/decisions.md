@@ -44,3 +44,7 @@ The calendar guarantees completion even for an all-grounded run. Powerful perman
 
 Use NumPy 1.26.4 (BSD-3-Clause) bundled with Blender 5.0 for offline Fourier transforms and FFmpeg for decoding and loudness. A fixed equalizer missed the moving overtones. This reproduces the selected edits without a runtime dependency. Preserve the reviewed mono PCM and share the six streams across all flyers. Only the audio random generator chooses a loop, start time and trim.
 Godot 4.8 single-thread Web release, identical export preset, before and after adding PCM loops. The pack grew from 1,469,556 to 3,262,764 bytes (gzip from 1,357,579 to 2,875,657). Keep PCM for the listening baseline to avoid another lossy encode of MP3 previews.
+
+## Wing distance
+
+Use the camera as the audio listener, matching the positional player and its stereo direction. The amplitude curve 1/(1 + (distance/0.38 m)^2) puts the strongest change near the existing ear targets. The Enhanced loops already fluctuate, so only speed shifts the individual pitch. Sleep still uses its own 1.5 m rule.

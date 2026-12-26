@@ -317,8 +317,15 @@ func fly(dt: float, camera: Camera3D, quiet: bool, movement := Vector3.ZERO, sti
 		model.rotation.z = lerpf(model.rotation.z,clampf(-acceleration.dot(model.basis.x.normalized())*0.032,-0.5,0.5),minf(1,dt*9))
 	elif mode == Mode.STUN:
 		rotation.z = PI
-	var distance := eye.distance_to(position)
-	voice.pitch_scale = pitch + pace*0.037 + sin(phase*18)*0.022
-	voice.volume_db = -80 if quiet or not flying else clampf(-10-8*distance,-58,-12)+wing_trim_db
-	if not quiet and flying and not voice.playing:
+	update_wings(eye.distance_squared_to(position),pace,quiet)
+
+func update_wings(distance_squared: float, pace: float, quiet: bool) -> void:
+	if quiet or not is_buzzing():
+		voice.volume_db = -80
+		return
+	# Half amplitude at 38 cm. Smooth at the listener, steep beyond the ear.
+	var gain := 1.0/(1.0+distance_squared/(0.38*0.38))
+	voice.volume_db = -7.0+wing_trim_db+linear_to_db(gain)
+	voice.pitch_scale = pitch*(1.0+minf(pace,5.0)*0.012)
+	if not voice.playing:
 		voice.play(wing_offset)
