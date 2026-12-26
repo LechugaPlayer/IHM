@@ -39,6 +39,7 @@ var stars := 0
 var upgrade := 0
 var remaining := 0.0
 var slept := 0.0
+var time_in_bed := 0.0
 var sleeping := false
 var done := false
 var won := false
@@ -163,6 +164,7 @@ func bedtime() -> void:
 		say("Get closer to the turquoise bed")
 		return
 	sleeping = true
+	time_in_bed = 0
 	charging = false
 	slept = 0
 	room.kid.position = Vector3(-4,1.03,-0.55)
@@ -182,7 +184,7 @@ func wake() -> void:
 	room.kid.position = Vector3(-4,1,0)
 
 func final_check() -> bool:
-	return not practice and not done and remaining <= FINAL_CHECK
+	return not practice and not done and warning <= 0 and remaining <= FINAL_CHECK
 
 func tick_night(dt: float) -> void:
 	if done:
@@ -209,9 +211,10 @@ func tick_night(dt: float) -> void:
 				remaining = maxf(0,remaining-8)
 				say("Caught awake!   -8 seconds")
 	if sleeping:
-		slept += dt
+		time_in_bed += dt
 		var disturbed := nearby_buzzers() > tolerance()
-		if disturbed and slept >= 1.5 and warning <= 0:
+		slept = 0.0 if disturbed else slept + dt
+		if disturbed and time_in_bed >= 1.5 and warning <= 0:
 			wake()
 			say("Bzzzz!   Still too loud to sleep")
 		elif slept >= sleep_seconds and not disturbed:

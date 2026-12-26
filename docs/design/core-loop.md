@@ -21,6 +21,8 @@ Enter starts the clock. WASD follows camera yaw. Mouse look turns the child. Esc
 
 The parent check plays approaching footsteps and a door cue from the hallway. M silences these cues without changing the check.
 
+During overlapping visits the HUD and footsteps follow the earlier inspection. Excess buzzing resets quiet progress immediately, even during the initial grace period or while pretending. The grace period starts only on getting into bed.
+
 ## Morning
 
 - In the morning notebook, click or press 1/2/3 to equip or purchase. The swatter costs one star and unlocks access to the electric racket for two additional stars. Purchases equip immediately. U buys one extra tolerance for one star, up to two upgrades. Enter advances to the next night. Add one insect each night up to nine. Progress lasts for the current session.

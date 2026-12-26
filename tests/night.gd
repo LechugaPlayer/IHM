@@ -89,6 +89,36 @@ func _initialize() -> void:
 	g.make_noise(105)
 	g.tick_night(5)
 	check(g.grounded and g.caught==1,"early visit consuming last seconds counts once")
+	for in_bed in [false,true]:
+		g.start_night()
+		g.remaining = 9
+		g.make_noise(100)
+		g.tick_night(4.6)
+		g._physics_process(1.0/60)
+		check(not g.final_check() and g.swats.last_beat==9,"earlier inspection keeps countdown and door cue")
+		if in_bed:
+			g.room.kid.position.x = -3
+			g.bedtime()
+		g.tick_night(0.4)
+		if in_bed:
+			check(g.final_check() and g.caught==0,"final countdown resumes after fooling parents")
+		else:
+			check(g.grounded and g.caught==1,"overlapping visits penalize once")
+	g.start_night()
+	g.room.kid.position.x = -3
+	g.bedtime()
+	g.tick_night(6)
+	g.warning = 4.5
+	for buzzing in g.bugs:
+		buzzing.position = g.room.camera.position
+	g.tick_night(4.1)
+	for buzzing in g.bugs:
+		buzzing.position = Vector3.ZERO
+	g.tick_night(0.1)
+	check(g.sleeping and not g.done and is_equal_approx(g.slept,0.1),"disturbance resets quiet time while pretending")
+	g.tick_night(9.9)
+	check(g.won and g.stars==1 and g.caught==0,"fresh quiet streak wins after inspection")
+	g.stars = 0
 	g.start_night()
 	var q := InputEventKey.new()
 	q.pressed = true

@@ -76,6 +76,5 @@ Pass when the insect stays readable over light and dark surfaces and the reason 
 
 ## Branch batch 1
 
-The [prototype review](code-review.md) records five reproduced bugs. Verify parent countdowns, interrupted sleep, racket sweep, held targeting and stunned insects separately.
-
-1. `docs/summer-design` revises design ownership, summer sound, campaign recovery and playtest order.
+1. `fix/parent-checks` covers overlapping countdowns and interrupted sleep from the [prototype review](code-review.md). Regression checks added.
+2. `docs/summer-design` revises design ownership, summer sound, campaign recovery and playtest order.
